@@ -4,7 +4,7 @@ use std::collections::HashMap;
 use mysql_collations::{Collation, Utf8mb4Bin, Utf8mb4UnicodeCi};
 use serde::Deserialize;
 
-const MYSQL80: &str = "8.0";
+const MYSQL_VERSIONS: &[&str] = &["5.7", "8.0"];
 
 #[derive(Debug, Deserialize)]
 struct PairFixture {
@@ -27,41 +27,43 @@ struct WeightFixture {
 }
 
 #[test]
-fn utf8mb4_bin_matches_mysql80_pair_fixtures() {
-    assert_pair_fixtures::<Utf8mb4Bin>(
-        "fixtures/mysql/8.0/utf8mb4_bin.weights.jsonl",
-        "fixtures/mysql/8.0/utf8mb4_bin.pairs.jsonl",
-    );
+fn utf8mb4_bin_matches_mysql_pair_fixtures() {
+    for mysql_version in MYSQL_VERSIONS {
+        assert_pair_fixtures::<Utf8mb4Bin>(mysql_version);
+    }
 }
 
 #[test]
-fn utf8mb4_unicode_ci_matches_mysql80_pair_fixtures() {
-    assert_pair_fixtures::<Utf8mb4UnicodeCi>(
-        "fixtures/mysql/8.0/utf8mb4_unicode_ci.weights.jsonl",
-        "fixtures/mysql/8.0/utf8mb4_unicode_ci.pairs.jsonl",
-    );
+fn utf8mb4_unicode_ci_matches_mysql_pair_fixtures() {
+    for mysql_version in MYSQL_VERSIONS {
+        assert_pair_fixtures::<Utf8mb4UnicodeCi>(mysql_version);
+    }
 }
 
 #[test]
-fn utf8mb4_bin_finite_sort_keys_match_mysql80_weights_except_pad_space_cases() {
-    assert_weight_fixtures::<Utf8mb4Bin>("fixtures/mysql/8.0/utf8mb4_bin.weights.jsonl");
+fn utf8mb4_bin_finite_sort_keys_match_mysql_weights_except_pad_space_cases() {
+    for mysql_version in MYSQL_VERSIONS {
+        assert_weight_fixtures::<Utf8mb4Bin>(mysql_version);
+    }
 }
 
 #[test]
-fn utf8mb4_unicode_ci_finite_sort_keys_match_mysql80_weights_except_pad_space_cases() {
-    assert_weight_fixtures::<Utf8mb4UnicodeCi>(
-        "fixtures/mysql/8.0/utf8mb4_unicode_ci.weights.jsonl",
-    );
+fn utf8mb4_unicode_ci_finite_sort_keys_match_mysql_weights_except_pad_space_cases() {
+    for mysql_version in MYSQL_VERSIONS {
+        assert_weight_fixtures::<Utf8mb4UnicodeCi>(mysql_version);
+    }
 }
 
-fn assert_pair_fixtures<C: Collation>(weights_path: &str, pairs_path: &str) {
+fn assert_pair_fixtures<C: Collation>(mysql_version: &str) {
+    let weights_path = fixture_path(mysql_version, C::NAME, "weights");
+    let pairs_path = fixture_path(mysql_version, C::NAME, "pairs");
     let cases = load_weight_fixtures(weights_path)
         .into_iter()
         .map(|fixture| (fixture.case, fixture.text))
         .collect::<HashMap<_, _>>();
 
     for fixture in load_pair_fixtures(pairs_path) {
-        assert_fixture_header::<C>(&fixture.mysql_version, &fixture.collation);
+        assert_fixture_header::<C>(mysql_version, &fixture.mysql_version, &fixture.collation);
 
         let left = &cases[&fixture.left];
         let right = &cases[&fixture.right];
@@ -86,9 +88,10 @@ fn assert_pair_fixtures<C: Collation>(weights_path: &str, pairs_path: &str) {
     }
 }
 
-fn assert_weight_fixtures<C: Collation>(path: &str) {
+fn assert_weight_fixtures<C: Collation>(mysql_version: &str) {
+    let path = fixture_path(mysql_version, C::NAME, "weights");
     for fixture in load_weight_fixtures(path) {
-        assert_fixture_header::<C>(&fixture.mysql_version, &fixture.collation);
+        assert_fixture_header::<C>(mysql_version, &fixture.mysql_version, &fixture.collation);
         assert_eq!(
             fixture.text.as_bytes(),
             decode_hex(&fixture.utf8_hex),
@@ -112,16 +115,16 @@ fn assert_weight_fixtures<C: Collation>(path: &str) {
     }
 }
 
-fn load_pair_fixtures(path: &str) -> Vec<PairFixture> {
+fn load_pair_fixtures(path: String) -> Vec<PairFixture> {
     load_jsonl(path)
 }
 
-fn load_weight_fixtures(path: &str) -> Vec<WeightFixture> {
+fn load_weight_fixtures(path: String) -> Vec<WeightFixture> {
     load_jsonl(path)
 }
 
-fn load_jsonl<T: for<'de> Deserialize<'de>>(path: &str) -> Vec<T> {
-    let content = std::fs::read_to_string(path).expect("fixture file should be readable");
+fn load_jsonl<T: for<'de> Deserialize<'de>>(path: String) -> Vec<T> {
+    let content = std::fs::read_to_string(&path).expect("fixture file should be readable");
     content
         .lines()
         .filter(|line| !line.trim().is_empty())
@@ -129,9 +132,17 @@ fn load_jsonl<T: for<'de> Deserialize<'de>>(path: &str) -> Vec<T> {
         .collect()
 }
 
-fn assert_fixture_header<C: Collation>(mysql_version: &str, collation: &str) {
-    assert_eq!(mysql_version, MYSQL80);
+fn assert_fixture_header<C: Collation>(
+    expected_mysql_version: &str,
+    mysql_version: &str,
+    collation: &str,
+) {
+    assert_eq!(mysql_version, expected_mysql_version);
     assert_eq!(collation, C::NAME);
+}
+
+fn fixture_path(mysql_version: &str, collation: &str, kind: &str) -> String {
+    format!("fixtures/mysql/{mysql_version}/{collation}.{kind}.jsonl")
 }
 
 fn mysql_cmp_to_ordering(value: i8) -> Ordering {

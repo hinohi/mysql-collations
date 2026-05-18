@@ -1,0 +1,20 @@
+{"case": "beer", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "emoji with no UCA 4.0 weight", "text": "🍺", "utf8_hex": "F09F8DBA", "weight_hex": "01F37A"}
+{"case": "cjk-water", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "CJK", "text": "水", "utf8_hex": "E6B0B4", "weight_hex": "006C34"}
+{"case": "empty", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "empty string", "text": "", "utf8_hex": "", "weight_hex": ""}
+{"case": "halfwidth-katakana-a", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "halfwidth katakana", "text": "ｱ", "utf8_hex": "EFBDB1", "weight_hex": "00FF71"}
+{"case": "hiragana-a", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "hiragana", "text": "あ", "utf8_hex": "E38182", "weight_hex": "003042"}
+{"case": "katakana-a", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "katakana", "text": "ア", "utf8_hex": "E382A2", "weight_hex": "0030A2"}
+{"case": "latin-a", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "lowercase latin", "text": "a", "utf8_hex": "61", "weight_hex": "000061"}
+{"case": "latin-a-combining-diaeresis", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "decomposed accent", "text": "ä", "utf8_hex": "61CC88", "weight_hex": "000061000308"}
+{"case": "latin-a-diaeresis", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "accented lowercase latin", "text": "ä", "utf8_hex": "C3A4", "weight_hex": "0000E4"}
+{"case": "latin-a-nbsp", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "no-break space", "text": "a ", "utf8_hex": "61C2A0", "weight_hex": "0000610000A0"}
+{"case": "latin-a-space", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "PAD SPACE check", "text": "a ", "utf8_hex": "6120", "weight_hex": "000061000020"}
+{"case": "latin-a-tab", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "tab is not PAD SPACE", "text": "a\t", "utf8_hex": "6109", "weight_hex": "000061000009"}
+{"case": "latin-ae", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "expansion target", "text": "ae", "utf8_hex": "6165", "weight_hex": "000061000065"}
+{"case": "latin-ae-ligature", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "latin ae ligature", "text": "æ", "utf8_hex": "C3A6", "weight_hex": "0000E6"}
+{"case": "latin-cap-a", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "uppercase latin", "text": "A", "utf8_hex": "41", "weight_hex": "000041"}
+{"case": "latin-sharp-s", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "sharp s expansion", "text": "ß", "utf8_hex": "C39F", "weight_hex": "0000DF"}
+{"case": "latin-ss", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "expansion target", "text": "ss", "utf8_hex": "7373", "weight_hex": "000073000073"}
+{"case": "space", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "single ASCII space", "text": " ", "utf8_hex": "20", "weight_hex": "000020"}
+{"case": "sushi", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "emoji with no UCA 4.0 weight", "text": "🍣", "utf8_hex": "F09F8DA3", "weight_hex": "01F363"}
+{"case": "two-spaces", "collation": "utf8mb4_bin", "mysql_version": "5.7", "note": "two ASCII spaces", "text": "  ", "utf8_hex": "2020", "weight_hex": "000020000020"}
