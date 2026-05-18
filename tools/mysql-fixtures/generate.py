@@ -11,7 +11,17 @@ import subprocess
 import sys
 from collections.abc import Iterable
 
-from corpus import Case, Pair, full_char_cases, smoke_cases, smoke_pairs
+from corpus import (
+    Case,
+    Pair,
+    allkeys_sequence_cases,
+    allkeys_sequence_pairs,
+    expansion_cases,
+    expansion_pairs,
+    full_char_cases,
+    smoke_cases,
+    smoke_pairs,
+)
 
 
 COLLATIONS = ("utf8mb4_bin", "utf8mb4_unicode_ci")
@@ -22,8 +32,7 @@ def main() -> int:
     out_dir = pathlib.Path(args.out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    cases = load_cases(args.case_set)
-    pairs = smoke_pairs()
+    cases, pairs = load_cases_and_pairs(args.case_set, args.allkeys)
 
     mysql = mysql_command(args)
     database = sql_identifier(args.database)
@@ -52,7 +61,12 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--password", default="password")
     parser.add_argument("--database", default="mysql_collations_fixture")
     parser.add_argument("--out-dir", required=True)
-    parser.add_argument("--case-set", choices=("smoke", "full-chars"), default="smoke")
+    parser.add_argument(
+        "--case-set",
+        choices=("smoke", "expansions", "uca-sequences", "full-chars"),
+        default="smoke",
+    )
+    parser.add_argument("--allkeys", help="Path to UCA allkeys file for uca-sequences")
     parser.add_argument("--collation", action="append", choices=COLLATIONS, default=[])
     parser.add_argument(
         "--mysql-command",
@@ -112,14 +126,37 @@ def setup_database(mysql: list[str], database: str) -> None:
     )
 
 
-def load_cases(case_set: str) -> list[Case]:
+def load_cases_and_pairs(
+    case_set: str, allkeys: str | None
+) -> tuple[list[Case], list[Pair]]:
     cases = smoke_cases()
+    pairs = smoke_pairs()
+    if case_set in {"expansions", "uca-sequences", "full-chars"}:
+        cases.extend(expansion_cases())
+        pairs.extend(expansion_pairs())
+    if case_set == "uca-sequences":
+        if allkeys is None:
+            raise SystemExit("--allkeys is required with --case-set uca-sequences")
+        allkeys_path = pathlib.Path(allkeys)
+        cases.extend(allkeys_sequence_cases(allkeys_path))
+        pairs.extend(allkeys_sequence_pairs(allkeys_path))
     if case_set == "full-chars":
         seen = {case.id for case in cases}
         for case in full_char_cases():
             if case.id not in seen:
                 cases.append(case)
-    return cases
+    return deduplicate_cases(cases), pairs
+
+
+def deduplicate_cases(cases: list[Case]) -> list[Case]:
+    deduplicated = []
+    seen = set()
+    for case in cases:
+        if case.id in seen:
+            continue
+        deduplicated.append(case)
+        seen.add(case.id)
+    return deduplicated
 
 
 def insert_cases(mysql: list[str], database: str, cases: Iterable[Case]) -> None:

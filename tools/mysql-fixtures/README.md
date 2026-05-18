@@ -64,6 +64,16 @@ python3 tools/mysql-fixtures/generate.py \
 The generator writes separate `*.weights.jsonl` and `*.pairs.jsonl` files for
 each requested collation.
 
+## Case sets
+
+- `smoke`: small representative corpus.
+- `expansions`: smoke plus curated multi-character expansion cases.
+- `uca-sequences`: expansions plus UCA 4.0.0 contraction-sequence probes.
+- `full-chars`: expansions plus every valid Unicode scalar value as a
+  single-character string.
+
+`uca-sequences` requires `--allkeys /path/to/allkeys-4.0.0.txt`.
+
 ## Full single-character sweep
 
 ```sh
@@ -76,3 +86,21 @@ python3 tools/mysql-fixtures/generate.py \
 
 The full sweep records every valid Unicode scalar value as a one-character
 string. Multi-character expansion cases still come from the curated corpus.
+
+Full sweeps are intentionally not checked in by default because each
+collation/version weights file is roughly 176 MB. Generate them under
+`/private/tmp` and run the ignored Rust test:
+
+```sh
+MYSQL_COLLATIONS_FULL_FIXTURE_ROOT=/private/tmp/mysql-collations-full \
+MYSQL_COLLATIONS_FULL_BIN_FIXTURE_ROOT=/private/tmp/mysql-collations-full-bin \
+cargo test --test full_fixtures -- --ignored
+```
+
+## Compare versions
+
+```sh
+python3 tools/mysql-fixtures/diff.py fixtures/mysql/5.7 fixtures/mysql/8.0
+```
+
+The diff ignores `mysql_version` labels and compares observed behavior.

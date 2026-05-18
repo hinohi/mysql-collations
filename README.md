@@ -18,8 +18,9 @@ planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
 
 ## Current status
 
-- `utf8mb4_bin`: initial Rust comparison key implementation.
-- `utf8mb4_unicode_ci`: initial UCA 4.0.0 primary-weight implementation.
+- `utf8mb4_bin`: initial implementation checked against MySQL 5.7/8.0 fixtures.
+- `utf8mb4_unicode_ci`: initial UCA 4.0.0 primary-weight implementation
+  checked against MySQL 5.7/8.0 fixtures and full single-character sweeps.
 - License: undecided.
 
 ## Project layout

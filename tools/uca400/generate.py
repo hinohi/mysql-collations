@@ -46,7 +46,11 @@ def parse_allkeys(
             if int(match.group(1), 16) != 0
         ]
 
-        if len(codepoints) == 1:
+        if (
+            len(codepoints) == 1
+            and codepoints[0] <= 0xFFFF
+            and len(primary_weights) <= 8
+        ):
             singletons.append((codepoints[0], primary_weights))
         else:
             sequences.append((codepoints, primary_weights))
@@ -72,6 +76,7 @@ def write_rust(
             out.write(f"    (0x{codepoint:06X}, {rust_u16_slice(weights)}),\n")
         out.write("];\n\n")
 
+        out.write("#[allow(dead_code)]\n")
         out.write("pub(crate) static SEQUENCES: &[(&[u32], &[u16])] = &[\n")
         for codepoints, weights in sequences:
             out.write(

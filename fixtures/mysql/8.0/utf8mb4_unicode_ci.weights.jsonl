@@ -1,4 +1,13 @@
 {"case": "beer", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "emoji with no UCA 4.0 weight", "text": "🍺", "utf8_hex": "F09F8DBA", "weight_hex": "FFFD"}
+{"case": "cjk-ext-a-after", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Extension A after UCA 4.0 range", "text": "䶶", "utf8_hex": "E4B6B6", "weight_hex": "FBC0CDB6"}
+{"case": "cjk-ext-a-first", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Extension A first assigned in UCA 4.0", "text": "㐀", "utf8_hex": "E39080", "weight_hex": "FB80B400"}
+{"case": "cjk-ext-a-last", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Extension A last assigned in UCA 4.0", "text": "䶵", "utf8_hex": "E4B6B5", "weight_hex": "FB80CDB5"}
+{"case": "cjk-ext-b-after", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Extension B after Unicode 4.0 range", "text": "𪛗", "utf8_hex": "F0AA9B97", "weight_hex": "FFFD"}
+{"case": "cjk-ext-b-first", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Extension B first", "text": "𠀀", "utf8_hex": "F0A08080", "weight_hex": "FFFD"}
+{"case": "cjk-ext-b-last", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Extension B last in Unicode 4.0", "text": "𪛖", "utf8_hex": "F0AA9B96", "weight_hex": "FFFD"}
+{"case": "cjk-unified-after", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Unified after UCA 4.0 range", "text": "龦", "utf8_hex": "E9BEA6", "weight_hex": "FBC19FA6"}
+{"case": "cjk-unified-first", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Unified first assigned in UCA 4.0", "text": "一", "utf8_hex": "E4B880", "weight_hex": "FB40CE00"}
+{"case": "cjk-unified-last", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK Unified last assigned in UCA 4.0", "text": "龥", "utf8_hex": "E9BEA5", "weight_hex": "FB419FA5"}
 {"case": "cjk-water", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "CJK", "text": "水", "utf8_hex": "E6B0B4", "weight_hex": "FB40EC34"}
 {"case": "empty", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "empty string", "text": "", "utf8_hex": "", "weight_hex": ""}
 {"case": "halfwidth-katakana-a", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "halfwidth katakana", "text": "ｱ", "utf8_hex": "EFBDB1", "weight_hex": "1E52"}
@@ -13,8 +22,190 @@
 {"case": "latin-ae", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "ae", "utf8_hex": "6165", "weight_hex": "0E330E8B"}
 {"case": "latin-ae-ligature", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin ae ligature", "text": "æ", "utf8_hex": "C3A6", "weight_hex": "0E38"}
 {"case": "latin-cap-a", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "uppercase latin", "text": "A", "utf8_hex": "41", "weight_hex": "0E33"}
+{"case": "latin-dz", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "dz", "utf8_hex": "647A", "weight_hex": "0E6D106A"}
+{"case": "latin-dz-caron", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin dz with caron", "text": "ǆ", "utf8_hex": "C786", "weight_hex": "0E6D106A"}
+{"case": "latin-ff", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "ff", "utf8_hex": "6666", "weight_hex": "0EB90EB9"}
+{"case": "latin-ff-ligature", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin ff ligature", "text": "ﬀ", "utf8_hex": "EFAC80", "weight_hex": "0EB90EB9"}
+{"case": "latin-fi", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "fi", "utf8_hex": "6669", "weight_hex": "0EB90EFB"}
+{"case": "latin-fi-ligature", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin fi ligature", "text": "ﬁ", "utf8_hex": "EFAC81", "weight_hex": "0EB90EFB"}
+{"case": "latin-fl", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "fl", "utf8_hex": "666C", "weight_hex": "0EB90F2E"}
+{"case": "latin-fl-ligature", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin fl ligature", "text": "ﬂ", "utf8_hex": "EFAC82", "weight_hex": "0EB90F2E"}
+{"case": "latin-ij", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "ij", "utf8_hex": "696A", "weight_hex": "0EFB0F10"}
+{"case": "latin-ij-ligature", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin ij ligature", "text": "ĳ", "utf8_hex": "C4B3", "weight_hex": "0EFB0F10"}
+{"case": "latin-oe", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "oe", "utf8_hex": "6F65", "weight_hex": "0F820E8B"}
+{"case": "latin-oe-ligature", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "latin oe ligature", "text": "œ", "utf8_hex": "C593", "weight_hex": "0F820E8B"}
 {"case": "latin-sharp-s", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "sharp s expansion", "text": "ß", "utf8_hex": "C39F", "weight_hex": "0FEA0FEA"}
 {"case": "latin-ss", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "expansion target", "text": "ss", "utf8_hex": "7373", "weight_hex": "0FEA0FEA"}
+{"case": "noncharacter-last", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "Unicode scalar noncharacter", "text": "􏿿", "utf8_hex": "F48FBFBF", "weight_hex": "FFFD"}
+{"case": "private-use-bmp-first", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "BMP private use first", "text": "", "utf8_hex": "EE8080", "weight_hex": "FBC1E000"}
+{"case": "private-use-bmp-last", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "BMP private use last", "text": "", "utf8_hex": "EFA3BF", "weight_hex": "FBC1F8FF"}
+{"case": "private-use-plane15-first", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "Plane 15 private use first", "text": "󰀀", "utf8_hex": "F3B08080", "weight_hex": "FFFD"}
 {"case": "space", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "single ASCII space", "text": " ", "utf8_hex": "20", "weight_hex": "0209"}
 {"case": "sushi", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "emoji with no UCA 4.0 weight", "text": "🍣", "utf8_hex": "F09F8DA3", "weight_hex": "FFFD"}
 {"case": "two-spaces", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "two ASCII spaces", "text": "  ", "utf8_hex": "2020", "weight_hex": "02090209"}
+{"case": "uca-seq-000406-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ї", "utf8_hex": "D086CC88", "weight_hex": "1188"}
+{"case": "uca-seq-000410-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӑ", "utf8_hex": "D090CC86", "weight_hex": "1114"}
+{"case": "uca-seq-000410-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӓ", "utf8_hex": "D090CC88", "weight_hex": "1114"}
+{"case": "uca-seq-000413-000301", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ѓ", "utf8_hex": "D093CC81", "weight_hex": "1134"}
+{"case": "uca-seq-000415-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӗ", "utf8_hex": "D095CC86", "weight_hex": "1152"}
+{"case": "uca-seq-000416-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӝ", "utf8_hex": "D096CC88", "weight_hex": "115E"}
+{"case": "uca-seq-000417-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӟ", "utf8_hex": "D097CC88", "weight_hex": "116A"}
+{"case": "uca-seq-000418-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Й", "utf8_hex": "D098CC86", "weight_hex": "117C"}
+{"case": "uca-seq-000418-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӥ", "utf8_hex": "D098CC88", "weight_hex": "117C"}
+{"case": "uca-seq-00041a-000301", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ќ", "utf8_hex": "D09ACC81", "weight_hex": "1198"}
+{"case": "uca-seq-00041e-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӧ", "utf8_hex": "D09ECC88", "weight_hex": "11DF"}
+{"case": "uca-seq-000423-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ў", "utf8_hex": "D0A3CC86", "weight_hex": "121D"}
+{"case": "uca-seq-000423-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӱ", "utf8_hex": "D0A3CC88", "weight_hex": "121D"}
+{"case": "uca-seq-000423-00030b", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӳ", "utf8_hex": "D0A3CC8B", "weight_hex": "121D"}
+{"case": "uca-seq-000427-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӵ", "utf8_hex": "D0A7CC88", "weight_hex": "1261"}
+{"case": "uca-seq-00042b-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӹ", "utf8_hex": "D0ABCC88", "weight_hex": "128D"}
+{"case": "uca-seq-00042d-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӭ", "utf8_hex": "D0ADCC88", "weight_hex": "12A1"}
+{"case": "uca-seq-000430-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӑ", "utf8_hex": "D0B0CC86", "weight_hex": "1114"}
+{"case": "uca-seq-000430-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӓ", "utf8_hex": "D0B0CC88", "weight_hex": "1114"}
+{"case": "uca-seq-000433-000301", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ѓ", "utf8_hex": "D0B3CC81", "weight_hex": "1134"}
+{"case": "uca-seq-000435-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӗ", "utf8_hex": "D0B5CC86", "weight_hex": "1152"}
+{"case": "uca-seq-000436-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӝ", "utf8_hex": "D0B6CC88", "weight_hex": "115E"}
+{"case": "uca-seq-000437-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӟ", "utf8_hex": "D0B7CC88", "weight_hex": "116A"}
+{"case": "uca-seq-000438-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "й", "utf8_hex": "D0B8CC86", "weight_hex": "117C"}
+{"case": "uca-seq-000438-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӥ", "utf8_hex": "D0B8CC88", "weight_hex": "117C"}
+{"case": "uca-seq-00043a-000301", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ќ", "utf8_hex": "D0BACC81", "weight_hex": "1198"}
+{"case": "uca-seq-00043e-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӧ", "utf8_hex": "D0BECC88", "weight_hex": "11DF"}
+{"case": "uca-seq-000443-000306", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ў", "utf8_hex": "D183CC86", "weight_hex": "121D"}
+{"case": "uca-seq-000443-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӱ", "utf8_hex": "D183CC88", "weight_hex": "121D"}
+{"case": "uca-seq-000443-00030b", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӳ", "utf8_hex": "D183CC8B", "weight_hex": "121D"}
+{"case": "uca-seq-000447-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӵ", "utf8_hex": "D187CC88", "weight_hex": "1261"}
+{"case": "uca-seq-00044b-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӹ", "utf8_hex": "D18BCC88", "weight_hex": "128D"}
+{"case": "uca-seq-00044d-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӭ", "utf8_hex": "D18DCC88", "weight_hex": "12A1"}
+{"case": "uca-seq-000456-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ї", "utf8_hex": "D196CC88", "weight_hex": "1188"}
+{"case": "uca-seq-000474-00030f", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ѷ", "utf8_hex": "D1B4CC8F", "weight_hex": "12D1"}
+{"case": "uca-seq-000475-00030f", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ѷ", "utf8_hex": "D1B5CC8F", "weight_hex": "12D1"}
+{"case": "uca-seq-0004d8-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӛ", "utf8_hex": "D398CC88", "weight_hex": "1120"}
+{"case": "uca-seq-0004d9-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӛ", "utf8_hex": "D399CC88", "weight_hex": "1120"}
+{"case": "uca-seq-0004e8-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "Ӫ", "utf8_hex": "D3A8CC88", "weight_hex": "11E7"}
+{"case": "uca-seq-0004e9-000308", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ӫ", "utf8_hex": "D3A9CC88", "weight_hex": "11E7"}
+{"case": "uca-seq-000627-000653", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "آ", "utf8_hex": "D8A7D993", "weight_hex": "1350"}
+{"case": "uca-seq-000627-000654", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "أ", "utf8_hex": "D8A7D994", "weight_hex": "1350"}
+{"case": "uca-seq-000627-000655", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "إ", "utf8_hex": "D8A7D995", "weight_hex": "1350"}
+{"case": "uca-seq-000648-000654", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ؤ", "utf8_hex": "D988D994", "weight_hex": "13BD"}
+{"case": "uca-seq-00064a-000654", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ئ", "utf8_hex": "D98AD994", "weight_hex": "13C8"}
+{"case": "uca-seq-0009c7-0009be", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ো", "utf8_hex": "E0A787E0A6BE", "weight_hex": "15DC15D3"}
+{"case": "uca-seq-0009c7-0009d7", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ৌ", "utf8_hex": "E0A787E0A797", "weight_hex": "15DC15E1"}
+{"case": "uca-seq-000b47-000b3e", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ୋ", "utf8_hex": "E0AD87E0ACBE", "weight_hex": "16961690"}
+{"case": "uca-seq-000b47-000b56", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ୈ", "utf8_hex": "E0AD87E0AD96", "weight_hex": "1696169B"}
+{"case": "uca-seq-000b47-000b57", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ୌ", "utf8_hex": "E0AD87E0AD97", "weight_hex": "1696169C"}
+{"case": "uca-seq-000b92-000bd7", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ஔ", "utf8_hex": "E0AE92E0AF97", "weight_hex": "16A716CC"}
+{"case": "uca-seq-000bc6-000bbe", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ொ", "utf8_hex": "E0AF86E0AEBE", "weight_hex": "16C516C0"}
+{"case": "uca-seq-000bc6-000bd7", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ௌ", "utf8_hex": "E0AF86E0AF97", "weight_hex": "16C516CC"}
+{"case": "uca-seq-000bc7-000bbe", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ோ", "utf8_hex": "E0AF87E0AEBE", "weight_hex": "16C616C0"}
+{"case": "uca-seq-000c46-000c56", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ై", "utf8_hex": "E0B186E0B196", "weight_hex": "1707170F"}
+{"case": "uca-seq-000cbf-000cd5", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ೀ", "utf8_hex": "E0B2BFE0B395", "weight_hex": "17461753"}
+{"case": "uca-seq-000cc6-000cc2", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ೊ", "utf8_hex": "E0B386E0B382", "weight_hex": "174C1749"}
+{"case": "uca-seq-000cc6-000cc2-000cd5", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ೋ", "utf8_hex": "E0B386E0B382E0B395", "weight_hex": "174C17491753"}
+{"case": "uca-seq-000cc6-000cd5", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ೇ", "utf8_hex": "E0B386E0B395", "weight_hex": "174C1753"}
+{"case": "uca-seq-000cc6-000cd6", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ೈ", "utf8_hex": "E0B386E0B396", "weight_hex": "174C1754"}
+{"case": "uca-seq-000d46-000d3e", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ൊ", "utf8_hex": "E0B586E0B4BE", "weight_hex": "178F1789"}
+{"case": "uca-seq-000d46-000d57", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ൌ", "utf8_hex": "E0B586E0B597", "weight_hex": "178F1796"}
+{"case": "uca-seq-000d47-000d3e", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ോ", "utf8_hex": "E0B587E0B4BE", "weight_hex": "17901789"}
+{"case": "uca-seq-000dd9-000dca", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ේ", "utf8_hex": "E0B799E0B78A", "weight_hex": "17DB17D2"}
+{"case": "uca-seq-000dd9-000dcf", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ො", "utf8_hex": "E0B799E0B78F", "weight_hex": "17DB17D3"}
+{"case": "uca-seq-000dd9-000dcf-000dca", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ෝ", "utf8_hex": "E0B799E0B78FE0B78A", "weight_hex": "17DB17D317D2"}
+{"case": "uca-seq-000dd9-000ddf", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ෞ", "utf8_hex": "E0B799E0B79F", "weight_hex": "17DB17E1"}
+{"case": "uca-seq-000e4d-000e32", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ํา", "utf8_hex": "E0B98DE0B8B2", "weight_hex": "18251815"}
+{"case": "uca-seq-000ecd-000eb2", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ໍາ", "utf8_hex": "E0BB8DE0BAB2", "weight_hex": "18551844"}
+{"case": "uca-seq-000f71-000f72", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ཱི", "utf8_hex": "E0BDB1E0BDB2", "weight_hex": "18A018A1"}
+{"case": "uca-seq-000f71-000f74", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ཱུ", "utf8_hex": "E0BDB1E0BDB4", "weight_hex": "18A018A5"}
+{"case": "uca-seq-000f71-000f80", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ཱྀ", "utf8_hex": "E0BDB1E0BE80", "weight_hex": "18A018A3"}
+{"case": "uca-seq-000fb2-000f71-000f80", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ྲཱྀ", "utf8_hex": "E0BEB2E0BDB1E0BE80", "weight_hex": "188F18A018A3"}
+{"case": "uca-seq-000fb2-000f80", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ྲྀ", "utf8_hex": "E0BEB2E0BE80", "weight_hex": "188F18A3"}
+{"case": "uca-seq-000fb3-000f71-000f80", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ླཱྀ", "utf8_hex": "E0BEB3E0BDB1E0BE80", "weight_hex": "189118A018A3"}
+{"case": "uca-seq-000fb3-000f80", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ླྀ", "utf8_hex": "E0BEB3E0BE80", "weight_hex": "189118A3"}
+{"case": "uca-seq-001025-00102e", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 contraction sequence", "text": "ဦ", "utf8_hex": "E180A5E180AE", "weight_hex": "19571962"}
+{"case": "uca-singleton-000403", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ѓ", "utf8_hex": "D083", "weight_hex": "114A"}
+{"case": "uca-singleton-000407", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ї", "utf8_hex": "D087", "weight_hex": "118C"}
+{"case": "uca-singleton-00040c", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ќ", "utf8_hex": "D08C", "weight_hex": "1219"}
+{"case": "uca-singleton-00040e", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ў", "utf8_hex": "D08E", "weight_hex": "1221"}
+{"case": "uca-singleton-000419", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Й", "utf8_hex": "D099", "weight_hex": "1190"}
+{"case": "uca-singleton-000439", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "й", "utf8_hex": "D0B9", "weight_hex": "1190"}
+{"case": "uca-singleton-000453", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ѓ", "utf8_hex": "D193", "weight_hex": "114A"}
+{"case": "uca-singleton-000457", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ї", "utf8_hex": "D197", "weight_hex": "118C"}
+{"case": "uca-singleton-00045c", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ќ", "utf8_hex": "D19C", "weight_hex": "1219"}
+{"case": "uca-singleton-00045e", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ў", "utf8_hex": "D19E", "weight_hex": "1221"}
+{"case": "uca-singleton-000476", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ѷ", "utf8_hex": "D1B6", "weight_hex": "12D5"}
+{"case": "uca-singleton-000477", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ѷ", "utf8_hex": "D1B7", "weight_hex": "12D5"}
+{"case": "uca-singleton-0004d0", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӑ", "utf8_hex": "D390", "weight_hex": "1118"}
+{"case": "uca-singleton-0004d1", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӑ", "utf8_hex": "D391", "weight_hex": "1118"}
+{"case": "uca-singleton-0004d2", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӓ", "utf8_hex": "D392", "weight_hex": "111C"}
+{"case": "uca-singleton-0004d3", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӓ", "utf8_hex": "D393", "weight_hex": "111C"}
+{"case": "uca-singleton-0004d6", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӗ", "utf8_hex": "D396", "weight_hex": "1156"}
+{"case": "uca-singleton-0004d7", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӗ", "utf8_hex": "D397", "weight_hex": "1156"}
+{"case": "uca-singleton-0004da", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӛ", "utf8_hex": "D39A", "weight_hex": "1124"}
+{"case": "uca-singleton-0004db", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӛ", "utf8_hex": "D39B", "weight_hex": "1124"}
+{"case": "uca-singleton-0004dc", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӝ", "utf8_hex": "D39C", "weight_hex": "1162"}
+{"case": "uca-singleton-0004dd", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӝ", "utf8_hex": "D39D", "weight_hex": "1162"}
+{"case": "uca-singleton-0004de", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӟ", "utf8_hex": "D39E", "weight_hex": "116F"}
+{"case": "uca-singleton-0004df", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӟ", "utf8_hex": "D39F", "weight_hex": "116F"}
+{"case": "uca-singleton-0004e4", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӥ", "utf8_hex": "D3A4", "weight_hex": "1184"}
+{"case": "uca-singleton-0004e5", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӥ", "utf8_hex": "D3A5", "weight_hex": "1184"}
+{"case": "uca-singleton-0004e6", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӧ", "utf8_hex": "D3A6", "weight_hex": "11E3"}
+{"case": "uca-singleton-0004e7", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӧ", "utf8_hex": "D3A7", "weight_hex": "11E3"}
+{"case": "uca-singleton-0004ea", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӫ", "utf8_hex": "D3AA", "weight_hex": "11EB"}
+{"case": "uca-singleton-0004eb", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӫ", "utf8_hex": "D3AB", "weight_hex": "11EB"}
+{"case": "uca-singleton-0004ec", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӭ", "utf8_hex": "D3AC", "weight_hex": "12A5"}
+{"case": "uca-singleton-0004ed", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӭ", "utf8_hex": "D3AD", "weight_hex": "12A5"}
+{"case": "uca-singleton-0004f0", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӱ", "utf8_hex": "D3B0", "weight_hex": "1225"}
+{"case": "uca-singleton-0004f1", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӱ", "utf8_hex": "D3B1", "weight_hex": "1225"}
+{"case": "uca-singleton-0004f2", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӳ", "utf8_hex": "D3B2", "weight_hex": "1229"}
+{"case": "uca-singleton-0004f3", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӳ", "utf8_hex": "D3B3", "weight_hex": "1229"}
+{"case": "uca-singleton-0004f4", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӵ", "utf8_hex": "D3B4", "weight_hex": "1265"}
+{"case": "uca-singleton-0004f5", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӵ", "utf8_hex": "D3B5", "weight_hex": "1265"}
+{"case": "uca-singleton-0004f8", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "Ӹ", "utf8_hex": "D3B8", "weight_hex": "1291"}
+{"case": "uca-singleton-0004f9", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ӹ", "utf8_hex": "D3B9", "weight_hex": "1291"}
+{"case": "uca-singleton-000622", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "آ", "utf8_hex": "D8A2", "weight_hex": "1348"}
+{"case": "uca-singleton-000623", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "أ", "utf8_hex": "D8A3", "weight_hex": "1349"}
+{"case": "uca-singleton-000624", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ؤ", "utf8_hex": "D8A4", "weight_hex": "134C"}
+{"case": "uca-singleton-000625", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "إ", "utf8_hex": "D8A5", "weight_hex": "134D"}
+{"case": "uca-singleton-000626", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ئ", "utf8_hex": "D8A6", "weight_hex": "134F"}
+{"case": "uca-singleton-0009cb", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ো", "utf8_hex": "E0A78B", "weight_hex": "15DE"}
+{"case": "uca-singleton-0009cc", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ৌ", "utf8_hex": "E0A78C", "weight_hex": "15DF"}
+{"case": "uca-singleton-000b48", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ୈ", "utf8_hex": "E0AD88", "weight_hex": "1697"}
+{"case": "uca-singleton-000b4b", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ୋ", "utf8_hex": "E0AD8B", "weight_hex": "1698"}
+{"case": "uca-singleton-000b4c", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ୌ", "utf8_hex": "E0AD8C", "weight_hex": "1699"}
+{"case": "uca-singleton-000b94", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ஔ", "utf8_hex": "E0AE94", "weight_hex": "16A9"}
+{"case": "uca-singleton-000bca", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ொ", "utf8_hex": "E0AF8A", "weight_hex": "16C8"}
+{"case": "uca-singleton-000bcb", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ோ", "utf8_hex": "E0AF8B", "weight_hex": "16C9"}
+{"case": "uca-singleton-000bcc", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ௌ", "utf8_hex": "E0AF8C", "weight_hex": "16CA"}
+{"case": "uca-singleton-000c48", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ై", "utf8_hex": "E0B188", "weight_hex": "1709"}
+{"case": "uca-singleton-000cc0", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ೀ", "utf8_hex": "E0B380", "weight_hex": "1747"}
+{"case": "uca-singleton-000cc7", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ೇ", "utf8_hex": "E0B387", "weight_hex": "174D"}
+{"case": "uca-singleton-000cc8", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ೈ", "utf8_hex": "E0B388", "weight_hex": "174E"}
+{"case": "uca-singleton-000cca", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ೊ", "utf8_hex": "E0B38A", "weight_hex": "174F"}
+{"case": "uca-singleton-000ccb", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ೋ", "utf8_hex": "E0B38B", "weight_hex": "1750"}
+{"case": "uca-singleton-000d4a", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ൊ", "utf8_hex": "E0B58A", "weight_hex": "1792"}
+{"case": "uca-singleton-000d4b", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ോ", "utf8_hex": "E0B58B", "weight_hex": "1793"}
+{"case": "uca-singleton-000d4c", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ൌ", "utf8_hex": "E0B58C", "weight_hex": "1794"}
+{"case": "uca-singleton-000dda", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ේ", "utf8_hex": "E0B79A", "weight_hex": "17DC"}
+{"case": "uca-singleton-000ddc", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ො", "utf8_hex": "E0B79C", "weight_hex": "17DE"}
+{"case": "uca-singleton-000ddd", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ෝ", "utf8_hex": "E0B79D", "weight_hex": "17DF"}
+{"case": "uca-singleton-000dde", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ෞ", "utf8_hex": "E0B79E", "weight_hex": "17E0"}
+{"case": "uca-singleton-000e33", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ำ", "utf8_hex": "E0B8B3", "weight_hex": "1816"}
+{"case": "uca-singleton-000eb3", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ຳ", "utf8_hex": "E0BAB3", "weight_hex": "1845"}
+{"case": "uca-singleton-000f73", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ཱི", "utf8_hex": "E0BDB3", "weight_hex": "18A2"}
+{"case": "uca-singleton-000f75", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ཱུ", "utf8_hex": "E0BDB5", "weight_hex": "18A6"}
+{"case": "uca-singleton-000f76", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ྲྀ", "utf8_hex": "E0BDB6", "weight_hex": "18A7"}
+{"case": "uca-singleton-000f77", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ཷ", "utf8_hex": "E0BDB7", "weight_hex": "18A8"}
+{"case": "uca-singleton-000f78", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ླྀ", "utf8_hex": "E0BDB8", "weight_hex": "18A9"}
+{"case": "uca-singleton-000f79", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ཹ", "utf8_hex": "E0BDB9", "weight_hex": "18AA"}
+{"case": "uca-singleton-000f81", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ཱྀ", "utf8_hex": "E0BE81", "weight_hex": "18A4"}
+{"case": "uca-singleton-001026", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ဦ", "utf8_hex": "E180A6", "weight_hex": "1958"}
+{"case": "uca-singleton-00fe81", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺁ", "utf8_hex": "EFBA81", "weight_hex": "1348"}
+{"case": "uca-singleton-00fe82", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺂ", "utf8_hex": "EFBA82", "weight_hex": "1348"}
+{"case": "uca-singleton-00fe83", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺃ", "utf8_hex": "EFBA83", "weight_hex": "1349"}
+{"case": "uca-singleton-00fe84", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺄ", "utf8_hex": "EFBA84", "weight_hex": "1349"}
+{"case": "uca-singleton-00fe85", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺅ", "utf8_hex": "EFBA85", "weight_hex": "134C"}
+{"case": "uca-singleton-00fe86", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺆ", "utf8_hex": "EFBA86", "weight_hex": "134C"}
+{"case": "uca-singleton-00fe87", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺇ", "utf8_hex": "EFBA87", "weight_hex": "134D"}
+{"case": "uca-singleton-00fe88", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺈ", "utf8_hex": "EFBA88", "weight_hex": "134D"}
+{"case": "uca-singleton-00fe89", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺉ", "utf8_hex": "EFBA89", "weight_hex": "134F"}
+{"case": "uca-singleton-00fe8a", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺊ", "utf8_hex": "EFBA8A", "weight_hex": "134F"}
+{"case": "uca-singleton-00fe8b", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺋ", "utf8_hex": "EFBA8B", "weight_hex": "134F"}
+{"case": "uca-singleton-00fe8c", "collation": "utf8mb4_unicode_ci", "mysql_version": "8.0", "note": "UCA 4.0.0 singleton matching a contraction sequence", "text": "ﺌ", "utf8_hex": "EFBA8C", "weight_hex": "134F"}

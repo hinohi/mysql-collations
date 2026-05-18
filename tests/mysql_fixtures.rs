@@ -173,7 +173,7 @@ fn hex_digit(byte: u8) -> u8 {
 fn is_pad_space_weight_case<C: Collation>(fixture: &WeightFixture) -> bool {
     match C::NAME {
         "utf8mb4_bin" => fixture.text.ends_with(' '),
-        "utf8mb4_unicode_ci" => fixture.text.ends_with(' ') || fixture.text.ends_with('\u{00a0}'),
+        "utf8mb4_unicode_ci" => fixture.weight_hex.ends_with("0209"),
         _ => false,
     }
 }

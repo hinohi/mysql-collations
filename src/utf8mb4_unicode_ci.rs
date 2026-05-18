@@ -30,12 +30,6 @@ fn weights(s: &str) -> Vec<u16> {
     let mut index = 0;
 
     while index < chars.len() {
-        if let Some((matched_len, matched_weights)) = match_sequence(&chars[index..]) {
-            weights.extend_from_slice(matched_weights);
-            index += matched_len;
-            continue;
-        }
-
         if let Some(single_weights) = lookup_single(chars[index]) {
             weights.extend_from_slice(single_weights);
         } else {
@@ -56,38 +50,38 @@ fn lookup_single(ch: char) -> Option<&'static [u16]> {
         .map(|index| uca400::SINGLETONS[index].1)
 }
 
-fn match_sequence(chars: &[char]) -> Option<(usize, &'static [u16])> {
-    for (codepoints, weights) in uca400::SEQUENCES {
-        if chars.len() < codepoints.len() {
-            continue;
-        }
-
-        let matches = codepoints
-            .iter()
-            .copied()
-            .zip(chars.iter().copied())
-            .all(|(expected, actual)| expected == actual as u32);
-
-        if matches {
-            return Some((codepoints.len(), weights));
-        }
-    }
-
-    None
-}
-
 fn append_implicit_or_unknown_weight(weights: &mut Vec<u16>, ch: char) {
     let codepoint = ch as u32;
-    if is_bmp_cjk_implicit(codepoint) {
-        weights.push(0xFB40);
-        weights.push((codepoint + 0x8000) as u16);
+    if let Some((lead, trail)) = implicit_bmp_weight(codepoint) {
+        weights.push(lead);
+        weights.push(trail);
     } else {
         weights.push(UNKNOWN_PRIMARY_WEIGHT);
     }
 }
 
-fn is_bmp_cjk_implicit(codepoint: u32) -> bool {
-    (0x3400..=0x4DB5).contains(&codepoint) || (0x4E00..=0x9FA5).contains(&codepoint)
+fn implicit_bmp_weight(codepoint: u32) -> Option<(u16, u16)> {
+    if codepoint > 0xFFFF {
+        return None;
+    }
+
+    let (lead_base, trail) = if (0x3400..=0x4DB5).contains(&codepoint) {
+        (0xFB80, implicit_trail(codepoint))
+    } else if (0x4E00..=0x9FA5).contains(&codepoint) {
+        (0xFB40, implicit_trail(codepoint))
+    } else {
+        (0xFBC0, implicit_trail(codepoint))
+    };
+
+    Some((lead_base + ((codepoint >> 15) as u16), trail))
+}
+
+fn implicit_trail(codepoint: u32) -> u16 {
+    if codepoint < 0x8000 {
+        (codepoint as u16).wrapping_add(0x8000)
+    } else {
+        codepoint as u16
+    }
 }
 
 fn trim_pad_space_weights(weights: &mut Vec<u16>) {
@@ -137,6 +131,8 @@ mod tests {
     #[test]
     fn supports_bmp_cjk_implicit_weights() {
         assert_eq!(sort_key("水"), vec![0xFB, 0x40, 0xEC, 0x34]);
+        assert_eq!(sort_key("\u{3400}"), vec![0xFB, 0x80, 0xB4, 0x00]);
+        assert_eq!(sort_key("\u{E000}"), vec![0xFB, 0xC1, 0xE0, 0x00]);
     }
 
     #[test]
