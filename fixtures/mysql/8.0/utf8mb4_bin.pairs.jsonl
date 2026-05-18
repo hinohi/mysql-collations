@@ -1,0 +1,11 @@
+{"cmp": 0, "collation": "utf8mb4_bin", "eq": true, "left": "empty", "mysql_version": "8.0", "note": "PAD SPACE empty vs space", "right": "space"}
+{"cmp": 0, "collation": "utf8mb4_bin", "eq": true, "left": "latin-a", "mysql_version": "8.0", "note": "PAD SPACE trailing space", "right": "latin-a-space"}
+{"cmp": 1, "collation": "utf8mb4_bin", "eq": false, "left": "latin-a", "mysql_version": "8.0", "note": "tab differs", "right": "latin-a-tab"}
+{"cmp": -1, "collation": "utf8mb4_bin", "eq": false, "left": "latin-a", "mysql_version": "8.0", "note": "NBSP trailing behavior", "right": "latin-a-nbsp"}
+{"cmp": 1, "collation": "utf8mb4_bin", "eq": false, "left": "latin-a", "mysql_version": "8.0", "note": "case sensitivity", "right": "latin-cap-a"}
+{"cmp": 1, "collation": "utf8mb4_bin", "eq": false, "left": "latin-sharp-s", "mysql_version": "8.0", "note": "sharp s expansion", "right": "latin-ss"}
+{"cmp": 1, "collation": "utf8mb4_bin", "eq": false, "left": "latin-a-diaeresis", "mysql_version": "8.0", "note": "normalization-like behavior", "right": "latin-a-combining-diaeresis"}
+{"cmp": 1, "collation": "utf8mb4_bin", "eq": false, "left": "latin-ae-ligature", "mysql_version": "8.0", "note": "ligature expansion", "right": "latin-ae"}
+{"cmp": -1, "collation": "utf8mb4_bin", "eq": false, "left": "sushi", "mysql_version": "8.0", "note": "undefined emoji weight behavior", "right": "beer"}
+{"cmp": -1, "collation": "utf8mb4_bin", "eq": false, "left": "hiragana-a", "mysql_version": "8.0", "note": "kana behavior", "right": "katakana-a"}
+{"cmp": -1, "collation": "utf8mb4_bin", "eq": false, "left": "katakana-a", "mysql_version": "8.0", "note": "width behavior", "right": "halfwidth-katakana-a"}

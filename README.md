@@ -11,15 +11,15 @@ planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
 - Input is Rust `&str`, matching valid `utf8mb4` text.
 - MySQL is used to generate behavior fixtures for tests.
 - MySQL source arrays and implementation code are not copied.
-- `utf8mb4_unicode_ci` tables should be generated from Unicode UCA 4.0.0
-  `allkeys` data.
+- `utf8mb4_unicode_ci` tables are generated from Unicode UCA 4.0.0 `allkeys`
+  data.
 - Version-specific MySQL differences should become explicit versioned
   collations.
 
 ## Current status
 
 - `utf8mb4_bin`: initial Rust comparison key implementation.
-- `utf8mb4_unicode_ci`: planned.
+- `utf8mb4_unicode_ci`: initial UCA 4.0.0 primary-weight implementation.
 - License: undecided.
 
 ## Project layout

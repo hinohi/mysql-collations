@@ -27,7 +27,7 @@ SMOKE_CASES: tuple[Case, ...] = (
     Case("latin-a", "a", "lowercase latin"),
     Case("latin-a-space", "a ", "PAD SPACE check"),
     Case("latin-a-tab", "a\t", "tab is not PAD SPACE"),
-    Case("latin-a-nbsp", "a\u00a0", "no-break space is not ASCII space"),
+    Case("latin-a-nbsp", "a\u00a0", "no-break space"),
     Case("latin-cap-a", "A", "uppercase latin"),
     Case("latin-ss", "ss", "expansion target"),
     Case("latin-sharp-s", "\u00df", "sharp s expansion"),
@@ -47,7 +47,7 @@ SMOKE_PAIRS: tuple[Pair, ...] = (
     Pair("empty", "space", "PAD SPACE empty vs space"),
     Pair("latin-a", "latin-a-space", "PAD SPACE trailing space"),
     Pair("latin-a", "latin-a-tab", "tab differs"),
-    Pair("latin-a", "latin-a-nbsp", "NBSP differs"),
+    Pair("latin-a", "latin-a-nbsp", "NBSP trailing behavior"),
     Pair("latin-a", "latin-cap-a", "case sensitivity"),
     Pair("latin-sharp-s", "latin-ss", "sharp s expansion"),
     Pair(

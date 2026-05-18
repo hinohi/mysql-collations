@@ -1,5 +1,9 @@
 //! Implementation of MySQL `utf8mb4_bin` comparison semantics.
 
+use core::cmp::Ordering;
+
+const PAD_SPACE: u32 = 0x20;
+
 /// Returns a comparison key for `utf8mb4_bin`.
 ///
 /// MySQL non-binary string collations use PAD SPACE semantics by default, so
@@ -16,9 +20,42 @@ pub fn sort_key(s: &str) -> Vec<u8> {
     key
 }
 
+/// Compares two strings using `utf8mb4_bin`.
+pub fn compare(left: &str, right: &str) -> Ordering {
+    let left_weights = scalar_weights(left);
+    let right_weights = scalar_weights(right);
+    compare_pad_space_weights(&left_weights, &right_weights)
+}
+
+fn scalar_weights(s: &str) -> Vec<u32> {
+    let mut weights: Vec<u32> = s.chars().map(|ch| ch as u32).collect();
+    trim_pad_space_weights(&mut weights);
+    weights
+}
+
+fn trim_pad_space_weights(weights: &mut Vec<u32>) {
+    while weights.last() == Some(&PAD_SPACE) {
+        weights.pop();
+    }
+}
+
+fn compare_pad_space_weights(left: &[u32], right: &[u32]) -> Ordering {
+    let len = left.len().max(right.len());
+    for index in 0..len {
+        let left_weight = left.get(index).copied().unwrap_or(PAD_SPACE);
+        let right_weight = right.get(index).copied().unwrap_or(PAD_SPACE);
+        match left_weight.cmp(&right_weight) {
+            Ordering::Equal => {}
+            ordering => return ordering,
+        }
+    }
+    Ordering::Equal
+}
+
 #[cfg(test)]
 mod tests {
-    use super::sort_key;
+    use super::{compare, sort_key};
+    use core::cmp::Ordering;
 
     #[test]
     fn encodes_scalar_values_big_endian() {
@@ -30,5 +67,12 @@ mod tests {
     fn trims_only_ascii_space_for_pad_space_semantics() {
         assert_eq!(sort_key("a "), sort_key("a"));
         assert_ne!(sort_key("a\u{00a0}"), sort_key("a"));
+    }
+
+    #[test]
+    fn compares_with_virtual_pad_spaces() {
+        assert_eq!(compare("a", "a "), Ordering::Equal);
+        assert_eq!(compare("a", "a\t"), Ordering::Greater);
+        assert_eq!(compare("a", "a\u{00a0}"), Ordering::Less);
     }
 }

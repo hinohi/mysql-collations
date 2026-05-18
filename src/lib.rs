@@ -7,17 +7,20 @@
 use core::cmp::Ordering;
 
 pub mod utf8mb4_bin;
+pub mod utf8mb4_unicode_ci;
+
+mod generated;
 
 /// A MySQL collation implementation for Rust `str` values.
 pub trait Collation {
     /// MySQL collation name.
     const NAME: &'static str;
 
-    /// Returns a comparison key for this collation.
+    /// Returns the finite weight sequence used by this collation.
     ///
-    /// The key is intended to preserve MySQL comparison semantics, including
-    /// PAD SPACE behavior where applicable. It is not yet promised to be a
-    /// byte-for-byte match for MySQL's `WEIGHT_STRING()` output.
+    /// PAD SPACE comparison may need virtual trailing spaces, so callers should
+    /// use [`Collation::compare`] for ordering. This output is not yet promised
+    /// to be a byte-for-byte match for MySQL's `WEIGHT_STRING()` output.
     fn sort_key(s: &str) -> Vec<u8>;
 
     /// Compares two strings using this collation.
@@ -41,20 +44,31 @@ impl Collation for Utf8mb4Bin {
     fn sort_key(s: &str) -> Vec<u8> {
         utf8mb4_bin::sort_key(s)
     }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        utf8mb4_bin::compare(left, right)
+    }
 }
 
 /// MySQL `utf8mb4_unicode_ci`.
-///
-/// This collation will be generated from Unicode UCA 4.0.0 data. It is kept
-/// out of the public `Collation` implementations until the generated table and
-/// oracle tests exist.
-pub mod utf8mb4_unicode_ci {
-    pub const NAME: &str = "utf8mb4_unicode_ci";
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Utf8mb4UnicodeCi;
+
+impl Collation for Utf8mb4UnicodeCi {
+    const NAME: &'static str = "utf8mb4_unicode_ci";
+
+    fn sort_key(s: &str) -> Vec<u8> {
+        utf8mb4_unicode_ci::sort_key(s)
+    }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        utf8mb4_unicode_ci::compare(left, right)
+    }
 }
 
 #[cfg(test)]
 mod tests {
-    use super::{Collation, Utf8mb4Bin};
+    use super::{Collation, Utf8mb4Bin, Utf8mb4UnicodeCi};
     use core::cmp::Ordering;
 
     #[test]
@@ -68,5 +82,28 @@ mod tests {
         assert!(Utf8mb4Bin::eq("abc", "abc "));
         assert!(Utf8mb4Bin::eq("abc", "abc   "));
         assert_eq!(Utf8mb4Bin::compare("abc !", "abc"), Ordering::Greater);
+    }
+
+    #[test]
+    fn utf8mb4_unicode_ci_uses_primary_weights() {
+        assert!(Utf8mb4UnicodeCi::eq("A", "a"));
+        assert!(Utf8mb4UnicodeCi::eq("ä", "a\u{0308}"));
+        assert!(Utf8mb4UnicodeCi::eq("ß", "ss"));
+        assert!(Utf8mb4UnicodeCi::eq("あ", "ア"));
+        assert!(Utf8mb4UnicodeCi::eq("ア", "ｱ"));
+    }
+
+    #[test]
+    fn utf8mb4_unicode_ci_uses_pad_space_comparison() {
+        assert!(Utf8mb4UnicodeCi::eq("abc", "abc "));
+        assert!(Utf8mb4UnicodeCi::eq("abc", "abc\u{00a0}"));
+        assert!(!Utf8mb4UnicodeCi::eq("abc", "abc\t"));
+        assert_eq!(Utf8mb4UnicodeCi::compare("abc!", "abc"), Ordering::Greater);
+    }
+
+    #[test]
+    fn utf8mb4_unicode_ci_ignores_unassigned_uca400_characters() {
+        assert!(Utf8mb4UnicodeCi::eq("🍣", "🍺"));
+        assert!(!Utf8mb4UnicodeCi::eq("", "🍣"));
     }
 }
