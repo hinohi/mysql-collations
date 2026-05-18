@@ -11,13 +11,18 @@ const PAD_SPACE: u32 = 0x20;
 /// those trailing spaces, `utf8mb4_bin` orders by Unicode scalar value.
 pub fn sort_key(s: &str) -> Vec<u8> {
     let trimmed = s.trim_end_matches(' ');
-    let mut key = Vec::with_capacity(trimmed.len() * 4);
+    let mut key = Vec::with_capacity(trimmed.len() * 3);
 
     for ch in trimmed.chars() {
-        key.extend_from_slice(&(ch as u32).to_be_bytes());
+        append_weight(&mut key, ch as u32);
     }
 
     key
+}
+
+fn append_weight(key: &mut Vec<u8>, weight: u32) {
+    let bytes = weight.to_be_bytes();
+    key.extend_from_slice(&bytes[1..]);
 }
 
 /// Compares two strings using `utf8mb4_bin`.
@@ -58,9 +63,9 @@ mod tests {
     use core::cmp::Ordering;
 
     #[test]
-    fn encodes_scalar_values_big_endian() {
-        assert_eq!(sort_key("A"), vec![0, 0, 0, 0x41]);
-        assert_eq!(sort_key("🍺"), vec![0, 0x01, 0xf3, 0x7a]);
+    fn encodes_scalar_values_as_three_byte_big_endian_weights() {
+        assert_eq!(sort_key("A"), vec![0, 0, 0x41]);
+        assert_eq!(sort_key("🍺"), vec![0x01, 0xf3, 0x7a]);
     }
 
     #[test]
