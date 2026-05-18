@@ -9,7 +9,7 @@ planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
 ## Compatibility policy
 
 - Input is Rust `&str`, matching valid `utf8mb4` text.
-- MySQL is used as an oracle for behavior tests.
+- MySQL is used to generate behavior fixtures for tests.
 - MySQL source arrays and implementation code are not copied.
 - `utf8mb4_unicode_ci` tables should be generated from Unicode UCA 4.0.0
   `allkeys` data.
@@ -25,4 +25,5 @@ planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
 ## Project layout
 
 - `src/`: crate API and collation implementations.
-- `tools/`: data generators and oracle-test helpers.
+- `fixtures/`: checked-in behavior observed from MySQL.
+- `tools/`: data generators and fixture helpers.
