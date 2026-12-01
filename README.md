@@ -3,45 +3,46 @@
 Rust implementations of MySQL string collations for migration and compatibility
 work.
 
-The initial target is `utf8mb4_bin` and `utf8mb4_unicode_ci`, with later support
-planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
+## Supported collations
+
+The supported MySQL version is 8.4. Behavior of other MySQL versions is not
+tracked.
+
+| Collation | Pad attribute | Weight source |
+|---|---|---|
+| `utf8mb4_bin` | PAD SPACE | Unicode scalar value |
+| `utf8mb4_general_ci` | PAD SPACE | UnicodeData 3.0.0 uppercase and base letters |
+| `utf8mb4_unicode_ci` | PAD SPACE | UCA 4.0.0 primary weights |
+| `utf8mb4_0900_ai_ci` | NO PAD | UCA 9.0.0 primary weights |
+
+Every collation is checked against MySQL 8.4 fixtures and a full
+single-character sweep. License: undecided.
 
 ## Compatibility policy
 
 - Input is Rust `&str`, matching valid `utf8mb4` text.
 - MySQL is used to generate behavior fixtures for tests.
-- MySQL source arrays and implementation code are not copied.
-- `utf8mb4_unicode_ci` tables are generated from Unicode UCA 4.0.0 `allkeys`
-  data.
-- Version-specific MySQL differences should become explicit versioned
-  collations.
-
-## Current status
-
-- `utf8mb4_bin`: initial implementation checked against MySQL 5.7/8.0/8.4 fixtures.
-- `utf8mb4_unicode_ci`: initial UCA 4.0.0 primary-weight implementation
-  checked against MySQL 5.7/8.0/8.4 fixtures and full single-character sweeps.
-- License: undecided.
+- MySQL source arrays and implementation code are not copied. Weight tables are
+  generated from official Unicode data files.
 
 ## Usage
 
 ```rust
-use mysql_collations::Utf8mb4UnicodeCi;
+use mysql_collations::{Utf8mb4_0900AiCi, Utf8mb4GeneralCi, Utf8mb4UnicodeCi};
 
 assert!(Utf8mb4UnicodeCi::eq("ß", "ss"));
 assert!(Utf8mb4UnicodeCi::eq("🍣", "🍺"));
+assert!(Utf8mb4GeneralCi::eq("ß", "s"));
+assert!(!Utf8mb4_0900AiCi::eq("a", "a "));
 assert_eq!(
     Utf8mb4UnicodeCi::weight_string("ß"),
     Utf8mb4UnicodeCi::weight_string("ss"),
 );
 ```
 
-`sort_key()` returns a finite comparison key and trims trailing collation-space
-weights for PAD SPACE semantics. Use `compare()` for ordering and
+`sort_key()` returns a finite comparison key. For PAD SPACE collations it trims
+trailing collation-space weights. Use `compare()` for ordering and
 `weight_string()` when you need MySQL `WEIGHT_STRING()`-style bytes.
-
-MySQL 5.7, 8.0 and 8.4 show identical behavior for both collations, so each
-collation has a single implementation.
 
 ## Project layout
 

@@ -1,4 +1,6 @@
-use mysql_collations::{Collation, Utf8mb4Bin, Utf8mb4GeneralCi, Utf8mb4UnicodeCi};
+use mysql_collations::{
+    Collation, Utf8mb4_0900AiCi, Utf8mb4Bin, Utf8mb4GeneralCi, Utf8mb4UnicodeCi,
+};
 use serde::Deserialize;
 
 const MYSQL_VERSION: &str = "8.4";
@@ -23,6 +25,12 @@ fn full_utf8mb4_bin_weights_match_mysql() {
 #[ignore = "requires full fixtures generated outside the repository"]
 fn full_utf8mb4_unicode_ci_weights_match_mysql() {
     assert_weight_fixture_file::<Utf8mb4UnicodeCi>();
+}
+
+#[test]
+#[ignore = "requires full fixtures generated outside the repository"]
+fn full_utf8mb4_0900_ai_ci_weights_match_mysql() {
+    assert_weight_fixture_file::<Utf8mb4_0900AiCi>();
 }
 
 #[test]
