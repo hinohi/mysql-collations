@@ -11,11 +11,8 @@ should read the generated fixture files and should not start MySQL.
 docker compose -f tools/mysql-fixtures/docker-compose.yml up -d mysql80
 ```
 
-For MySQL 5.7:
-
-```sh
-docker compose -f tools/mysql-fixtures/docker-compose.yml up -d mysql57
-```
+For MySQL 5.7 or 8.4, use the `mysql57` (port 3357) or `mysql84` (port 3384)
+service instead.
 
 ## Generate smoke fixtures
 
@@ -89,11 +86,11 @@ string. Multi-character expansion cases still come from the curated corpus.
 
 Full sweeps are intentionally not checked in by default because each
 collation/version weights file is roughly 176 MB. Generate them under
-`/private/tmp` and run the ignored Rust test:
+`/tmp` and run the ignored Rust test:
 
 ```sh
-MYSQL_COLLATIONS_FULL_FIXTURE_ROOT=/private/tmp/mysql-collations-full \
-MYSQL_COLLATIONS_FULL_BIN_FIXTURE_ROOT=/private/tmp/mysql-collations-full-bin \
+MYSQL_COLLATIONS_FULL_FIXTURE_ROOT=/tmp/mysql-collations-full \
+MYSQL_COLLATIONS_FULL_BIN_FIXTURE_ROOT=/tmp/mysql-collations-full-bin \
 cargo test --test full_fixtures -- --ignored
 ```
 

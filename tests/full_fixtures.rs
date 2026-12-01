@@ -1,7 +1,7 @@
 use mysql_collations::{Collation, Utf8mb4Bin, Utf8mb4UnicodeCi};
 use serde::Deserialize;
 
-const MYSQL_VERSIONS: &[&str] = &["5.7", "8.0"];
+const MYSQL_VERSIONS: &[&str] = &["5.7", "8.0", "8.4"];
 
 #[derive(Debug, Deserialize)]
 struct WeightFixture {

@@ -17,4 +17,6 @@ fixtures/mysql/
     utf8mb4_unicode_ci.pairs.jsonl
   8.0/
     ...
+  8.4/
+    ...
 ```

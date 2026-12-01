@@ -21,3 +21,14 @@ services:
       - --collation-server=utf8mb4_bin
     ports:
       - "3380:3306"
+
+  mysql84:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: mysql_collations_fixture
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_bin
+    ports:
+      - "3384:3306"

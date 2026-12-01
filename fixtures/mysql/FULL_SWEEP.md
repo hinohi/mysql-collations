@@ -5,8 +5,8 @@ files are large.
 
 Last local audit:
 
-- Date: 2026-05-18
-- MySQL versions: 5.7.44 and 8.0
+- Date: 2026-12-01
+- MySQL versions: 5.7.44, 8.0.46 and 8.4.13
 - Collations: `utf8mb4_bin`, `utf8mb4_unicode_ci`
 - Case set: `full-chars`
 - Rows per collation/version weights file: 1,112,109
@@ -14,10 +14,10 @@ Last local audit:
 
 Results:
 
-- `utf8mb4_bin`: MySQL 5.7 and 8.0 fixtures matched after ignoring the
+- `utf8mb4_bin`: MySQL 5.7, 8.0 and 8.4 fixtures matched after ignoring the
   `mysql_version` label.
-- `utf8mb4_unicode_ci`: MySQL 5.7 and 8.0 fixtures matched after ignoring the
-  `mysql_version` label.
+- `utf8mb4_unicode_ci`: MySQL 5.7, 8.0 and 8.4 fixtures matched after ignoring
+  the `mysql_version` label.
 - Ignored Rust full-fixture tests passed for both collations against the
   generated full fixtures.
 

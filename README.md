@@ -18,9 +18,9 @@ planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
 
 ## Current status
 
-- `utf8mb4_bin`: initial implementation checked against MySQL 5.7/8.0 fixtures.
+- `utf8mb4_bin`: initial implementation checked against MySQL 5.7/8.0/8.4 fixtures.
 - `utf8mb4_unicode_ci`: initial UCA 4.0.0 primary-weight implementation
-  checked against MySQL 5.7/8.0 fixtures and full single-character sweeps.
+  checked against MySQL 5.7/8.0/8.4 fixtures and full single-character sweeps.
 - License: undecided.
 
 ## Usage
@@ -40,7 +40,7 @@ assert_eq!(
 weights for PAD SPACE semantics. Use `compare()` for ordering and
 `weight_string()` when you need MySQL `WEIGHT_STRING()`-style bytes.
 
-MySQL 5.7 and 8.0 show identical behavior for both collations, so each
+MySQL 5.7, 8.0 and 8.4 show identical behavior for both collations, so each
 collation has a single implementation.
 
 ## Project layout
