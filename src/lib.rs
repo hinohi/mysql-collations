@@ -33,7 +33,7 @@ pub trait Collation {
     /// Returns MySQL `WEIGHT_STRING()`-style bytes for this collation.
     ///
     /// Unlike [`Collation::sort_key`], this preserves explicit trailing
-    /// collation-space weights. The output is checked against MySQL 5.7/8.0/8.4
+    /// collation-space weights. The output is checked against MySQL 8.4
     /// fixtures for the implemented collations.
     fn weight_string(s: &str) -> Vec<u8> {
         Self::sort_key(s)

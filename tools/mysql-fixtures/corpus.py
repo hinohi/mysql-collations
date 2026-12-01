@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from typing import Iterable
 
 COLLATION_ELEMENT_RE = re.compile(
-    r"\[[.*]([0-9A-F]{4})\.[0-9A-F]{4}\.[0-9A-F]{4}\.[0-9A-F]{4}\]"
+    r"\[[.*]([0-9A-F]{4})\.[0-9A-F]{4}\.[0-9A-F]{4}(?:\.[0-9A-F]{4,5})?\]"
 )
 
 
@@ -60,6 +60,28 @@ SMOKE_CASES: tuple[Case, ...] = (
     Case("noncharacter-last", "\U0010ffff", "Unicode scalar noncharacter"),
     Case("sushi", "\U0001f363", "emoji with no UCA 4.0 weight"),
     Case("beer", "\U0001f37a", "emoji with no UCA 4.0 weight"),
+    Case("latin-s", "s", "lowercase latin s"),
+    Case("latin-dotless-i", "\u0131", "dotless i"),
+    Case("latin-cap-i-dot", "\u0130", "capital I with dot above"),
+    Case("latin-i", "i", "lowercase latin i"),
+    Case("latin-cap-a-ring", "\u00c5", "capital A with ring"),
+    Case("angstrom-sign", "\u212b", "angstrom sign"),
+    Case("fullwidth-cap-a", "\uff21", "fullwidth capital A"),
+    Case("latin-cap-d-small-z-caron", "\u01c5", "titlecase dz with caron"),
+    Case("greek-final-sigma", "\u03c2", "greek final sigma"),
+    Case("greek-sigma", "\u03c3", "greek small sigma"),
+    Case("hangul-ga", "\uac00", "hangul syllable"),
+    Case("hangul-ga-jamo", "\u1100\u1161", "hangul conjoining jamo"),
+    Case("hangul-gak", "\uac01", "hangul syllable with final"),
+    Case("hangul-gak-jamo", "\u1100\u1161\u11a8", "hangul conjoining jamo"),
+    Case("katakana-ga", "\u30ac", "katakana voiced"),
+    Case("halfwidth-katakana-ga", "\uff76\uff9e", "halfwidth katakana voiced"),
+    Case("katakana-long-vowel", "\u30a2\u30fc", "katakana with prolonged sound mark"),
+    Case("katakana-aa", "\u30a2\u30a2", "katakana repeated vowel"),
+    Case("cjk-water-space", "\u6c34 ", "CJK with trailing space"),
+    Case("cjk-ext-b-water", "\U00020001", "CJK Extension B"),
+    Case("tangut", "\U00017000", "tangut"),
+    Case("latin-l-middle-dot", "l\u00b7", "UCA 9.0.0 contraction candidate"),
 )
 
 SMOKE_PAIRS: tuple[Pair, ...] = (
@@ -83,6 +105,23 @@ SMOKE_PAIRS: tuple[Pair, ...] = (
     Pair("cjk-ext-b-first", "cjk-ext-b-last", "CJK Extension B range"),
     Pair("private-use-bmp-first", "private-use-bmp-last", "BMP private use range"),
     Pair("sushi", "private-use-bmp-first", "undefined emoji vs private use"),
+    Pair("latin-sharp-s", "latin-s", "sharp s vs s"),
+    Pair("latin-dotless-i", "latin-i", "dotless i vs i"),
+    Pair("latin-cap-i-dot", "latin-i", "dotted capital I vs i"),
+    Pair("latin-cap-a-ring", "angstrom-sign", "A ring vs angstrom sign"),
+    Pair("fullwidth-cap-a", "latin-a", "fullwidth vs ASCII"),
+    Pair("latin-cap-d-small-z-caron", "latin-dz-caron", "titlecase vs lowercase digraph"),
+    Pair("greek-final-sigma", "greek-sigma", "final sigma vs sigma"),
+    Pair("hangul-ga", "hangul-ga-jamo", "hangul syllable vs jamo"),
+    Pair("hangul-gak", "hangul-gak-jamo", "hangul syllable with final vs jamo"),
+    Pair("hangul-ga", "hangul-gak", "hangul ordering"),
+    Pair("katakana-ga", "halfwidth-katakana-ga", "voiced kana width"),
+    Pair("katakana-ga", "katakana-a", "voiced kana vs unvoiced"),
+    Pair("katakana-long-vowel", "katakana-aa", "prolonged sound mark"),
+    Pair("cjk-water", "cjk-water-space", "PAD SPACE vs NO PAD with CJK"),
+    Pair("cjk-ext-b-first", "cjk-ext-b-water", "CJK Extension B ordering"),
+    Pair("sushi", "tangut", "emoji vs tangut"),
+    Pair("empty", "two-spaces", "empty vs spaces"),
 )
 
 EXPANSION_CASES: tuple[Case, ...] = (
@@ -136,6 +175,7 @@ def full_char_cases() -> Iterable[Case]:
 
 def allkeys_sequence_cases(path: pathlib.Path) -> list[Case]:
     parsed = parse_allkeys(path)
+    version = allkeys_version(path)
     cases: list[Case] = []
     seen: set[str] = set()
 
@@ -145,7 +185,7 @@ def allkeys_sequence_cases(path: pathlib.Path) -> list[Case]:
         case = Case(
             allkeys_case_id("seq", entry.codepoints),
             text_from_codepoints(entry.codepoints),
-            "UCA 4.0.0 contraction sequence",
+            f"{version} contraction sequence",
         )
         cases.append(case)
         seen.add(case.id)
@@ -159,7 +199,7 @@ def allkeys_sequence_cases(path: pathlib.Path) -> list[Case]:
         case = Case(
             allkeys_case_id("singleton", entry.codepoints),
             text_from_codepoints(entry.codepoints),
-            "UCA 4.0.0 singleton matching a contraction sequence",
+            f"{version} singleton matching a contraction sequence",
         )
         if case.id not in seen:
             cases.append(case)
@@ -214,6 +254,13 @@ def parse_allkeys(path: pathlib.Path) -> list[AllkeysEntry]:
         )
         entries.append(AllkeysEntry(codepoints, primary_weights))
     return entries
+
+
+def allkeys_version(path: pathlib.Path) -> str:
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("@version "):
+            return "UCA " + line.removeprefix("@version ").strip()
+    return "UCA 4.0.0"
 
 
 def allkeys_case_id(prefix: str, codepoints: tuple[int, ...]) -> str:

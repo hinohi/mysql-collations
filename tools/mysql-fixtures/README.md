@@ -1,6 +1,6 @@
 # MySQL Fixtures
 
-This tool records MySQL collation behavior into JSONL fixtures.
+This tool records MySQL 8.4 collation behavior into JSONL fixtures.
 
 MySQL is only needed when regenerating fixtures. The regular Rust test suite
 should read the generated fixture files and should not start MySQL.
@@ -8,96 +8,64 @@ should read the generated fixture files and should not start MySQL.
 ## Start MySQL
 
 ```sh
-docker compose -f tools/mysql-fixtures/docker-compose.yml up -d mysql80
+docker compose -f tools/mysql-fixtures/docker-compose.yml up -d mysql84
 ```
 
-For MySQL 5.7 or 8.4, use the `mysql57` (port 3357) or `mysql84` (port 3384)
-service instead.
-
-## Generate smoke fixtures
-
-Using the MySQL 8.0 container port:
+## Generate fixtures
 
 ```sh
 python3 tools/mysql-fixtures/generate.py \
-  --mysql-version 8.0 \
-  --port 3380 \
-  --case-set smoke \
-  --out-dir fixtures/mysql/8.0
+  --mysql-version 8.4 \
+  --port 3384 \
+  --case-set uca-sequences \
+  --allkeys /path/to/allkeys-4.0.0.txt \
+  --allkeys /path/to/allkeys-9.0.0.txt \
+  --out-dir fixtures/mysql/8.4
 ```
 
-If the host does not have a `mysql` client, use the client inside the container:
+If the host does not have a `mysql` client, use the client inside the container
+by adding:
 
 ```sh
-python3 tools/mysql-fixtures/generate.py \
-  --mysql-version 8.0 \
-  --port 3380 \
-  --case-set smoke \
-  --out-dir fixtures/mysql/8.0 \
-  --mysql-command 'docker compose -f tools/mysql-fixtures/docker-compose.yml exec -T mysql80 mysql -uroot -ppassword --protocol=tcp --default-character-set=utf8mb4 --batch --raw --skip-column-names'
-```
-
-Using the MySQL 5.7 container port:
-
-```sh
-python3 tools/mysql-fixtures/generate.py \
-  --mysql-version 5.7 \
-  --port 3357 \
-  --case-set smoke \
-  --out-dir fixtures/mysql/5.7
-```
-
-For the MySQL 5.7 container client:
-
-```sh
-python3 tools/mysql-fixtures/generate.py \
-  --mysql-version 5.7 \
-  --port 3357 \
-  --case-set smoke \
-  --out-dir fixtures/mysql/5.7 \
-  --mysql-command 'docker compose -f tools/mysql-fixtures/docker-compose.yml exec -T mysql57 mysql -uroot -ppassword --protocol=tcp --default-character-set=utf8mb4 --batch --raw --skip-column-names'
+  --mysql-command 'docker compose -f tools/mysql-fixtures/docker-compose.yml exec -T mysql84 mysql -uroot -ppassword --protocol=tcp --default-character-set=utf8mb4 --batch --raw --skip-column-names'
 ```
 
 The generator writes separate `*.weights.jsonl` and `*.pairs.jsonl` files for
-each requested collation.
+each requested collation (all supported collations by default).
 
 ## Case sets
 
 - `smoke`: small representative corpus.
 - `expansions`: smoke plus curated multi-character expansion cases.
-- `uca-sequences`: expansions plus UCA 4.0.0 contraction-sequence probes.
+- `uca-sequences`: expansions plus contraction-sequence probes from each
+  `--allkeys` file.
 - `full-chars`: expansions plus every valid Unicode scalar value as a
   single-character string.
 
-`uca-sequences` requires `--allkeys /path/to/allkeys-4.0.0.txt`.
+The checked-in fixtures use `uca-sequences` with UCA 4.0.0 and 9.0.0 allkeys.
 
 ## Full single-character sweep
 
 ```sh
 python3 tools/mysql-fixtures/generate.py \
-  --mysql-version 8.0 \
-  --port 3380 \
+  --mysql-version 8.4 \
+  --port 3384 \
   --case-set full-chars \
-  --out-dir fixtures/mysql/8.0
+  --out-dir /tmp/mysql-collations-full
 ```
 
-The full sweep records every valid Unicode scalar value as a one-character
-string. Multi-character expansion cases still come from the curated corpus.
-
-Full sweeps are intentionally not checked in by default because each
-collation/version weights file is roughly 176 MB. Generate them under
-`/tmp` and run the ignored Rust test:
+Full sweeps are not checked in because each weights file is roughly 176 MB.
+Run the ignored Rust tests against them:
 
 ```sh
 MYSQL_COLLATIONS_FULL_FIXTURE_ROOT=/tmp/mysql-collations-full \
-MYSQL_COLLATIONS_FULL_BIN_FIXTURE_ROOT=/tmp/mysql-collations-full-bin \
-cargo test --test full_fixtures -- --ignored
+cargo test --release --test full_fixtures -- --ignored
 ```
 
-## Compare versions
+## Compare fixture directories
 
 ```sh
-python3 tools/mysql-fixtures/diff.py fixtures/mysql/5.7 fixtures/mysql/8.0
+python3 tools/mysql-fixtures/diff.py fixtures/mysql/8.4 /tmp/regenerated
 ```
 
 The diff ignores `mysql_version` labels and compares observed behavior.

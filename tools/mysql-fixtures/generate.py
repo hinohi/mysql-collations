@@ -24,7 +24,12 @@ from corpus import (
 )
 
 
-COLLATIONS = ("utf8mb4_bin", "utf8mb4_unicode_ci")
+COLLATIONS = (
+    "utf8mb4_bin",
+    "utf8mb4_unicode_ci",
+    "utf8mb4_general_ci",
+    "utf8mb4_0900_ai_ci",
+)
 
 
 def main() -> int:
@@ -66,7 +71,12 @@ def parse_args() -> argparse.Namespace:
         choices=("smoke", "expansions", "uca-sequences", "full-chars"),
         default="smoke",
     )
-    parser.add_argument("--allkeys", help="Path to UCA allkeys file for uca-sequences")
+    parser.add_argument(
+        "--allkeys",
+        action="append",
+        default=[],
+        help="Path to a UCA allkeys file for uca-sequences; may be repeated",
+    )
     parser.add_argument("--collation", action="append", choices=COLLATIONS, default=[])
     parser.add_argument(
         "--mysql-command",
@@ -127,7 +137,7 @@ def setup_database(mysql: list[str], database: str) -> None:
 
 
 def load_cases_and_pairs(
-    case_set: str, allkeys: str | None
+    case_set: str, allkeys: list[str]
 ) -> tuple[list[Case], list[Pair]]:
     cases = smoke_cases()
     pairs = smoke_pairs()
@@ -135,11 +145,12 @@ def load_cases_and_pairs(
         cases.extend(expansion_cases())
         pairs.extend(expansion_pairs())
     if case_set == "uca-sequences":
-        if allkeys is None:
+        if not allkeys:
             raise SystemExit("--allkeys is required with --case-set uca-sequences")
-        allkeys_path = pathlib.Path(allkeys)
-        cases.extend(allkeys_sequence_cases(allkeys_path))
-        pairs.extend(allkeys_sequence_pairs(allkeys_path))
+        for path in allkeys:
+            allkeys_path = pathlib.Path(path)
+            cases.extend(allkeys_sequence_cases(allkeys_path))
+            pairs.extend(allkeys_sequence_pairs(allkeys_path))
     if case_set == "full-chars":
         seen = {case.id for case in cases}
         for case in full_char_cases():

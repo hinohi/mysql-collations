@@ -1,7 +1,7 @@
 use mysql_collations::{Collation, Utf8mb4Bin, Utf8mb4UnicodeCi};
 use serde::Deserialize;
 
-const MYSQL_VERSIONS: &[&str] = &["5.7", "8.0", "8.4"];
+const MYSQL_VERSION: &str = "8.4";
 
 #[derive(Debug, Deserialize)]
 struct WeightFixture {
@@ -15,30 +15,21 @@ struct WeightFixture {
 
 #[test]
 #[ignore = "requires full fixtures generated outside the repository"]
-fn full_utf8mb4_unicode_ci_weights_match_mysql() {
-    let root = std::env::var("MYSQL_COLLATIONS_FULL_FIXTURE_ROOT")
-        .expect("MYSQL_COLLATIONS_FULL_FIXTURE_ROOT must point to full fixture root");
-
-    for mysql_version in MYSQL_VERSIONS {
-        let path = format!("{root}/{mysql_version}/utf8mb4_unicode_ci.weights.jsonl");
-        assert_weight_fixture_file::<Utf8mb4UnicodeCi>(mysql_version, &path);
-    }
+fn full_utf8mb4_bin_weights_match_mysql() {
+    assert_weight_fixture_file::<Utf8mb4Bin>();
 }
 
 #[test]
 #[ignore = "requires full fixtures generated outside the repository"]
-fn full_utf8mb4_bin_weights_match_mysql() {
-    let root = std::env::var("MYSQL_COLLATIONS_FULL_BIN_FIXTURE_ROOT")
-        .expect("MYSQL_COLLATIONS_FULL_BIN_FIXTURE_ROOT must point to full fixture root");
-
-    for mysql_version in MYSQL_VERSIONS {
-        let path = format!("{root}/{mysql_version}/utf8mb4_bin.weights.jsonl");
-        assert_weight_fixture_file::<Utf8mb4Bin>(mysql_version, &path);
-    }
+fn full_utf8mb4_unicode_ci_weights_match_mysql() {
+    assert_weight_fixture_file::<Utf8mb4UnicodeCi>();
 }
 
-fn assert_weight_fixture_file<C: Collation>(mysql_version: &str, path: &str) {
-    let content = std::fs::read_to_string(path).expect("fixture file should be readable");
+fn assert_weight_fixture_file<C: Collation>() {
+    let root = std::env::var("MYSQL_COLLATIONS_FULL_FIXTURE_ROOT")
+        .expect("MYSQL_COLLATIONS_FULL_FIXTURE_ROOT must point to the full fixture directory");
+    let path = format!("{root}/{}.weights.jsonl", C::NAME);
+    let content = std::fs::read_to_string(&path).expect("fixture file should be readable");
     for (line_index, line) in content.lines().enumerate() {
         if line.trim().is_empty() {
             continue;
@@ -46,7 +37,7 @@ fn assert_weight_fixture_file<C: Collation>(mysql_version: &str, path: &str) {
 
         let fixture: WeightFixture =
             serde_json::from_str(line).expect("fixture line should be valid JSON");
-        assert_eq!(fixture.mysql_version, mysql_version);
+        assert_eq!(fixture.mysql_version, MYSQL_VERSION);
         assert_eq!(fixture.collation, C::NAME);
         assert_eq!(
             fixture.text.as_bytes(),
