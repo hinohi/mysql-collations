@@ -11,9 +11,14 @@ const PAD_SPACE: u32 = 0x20;
 /// those trailing spaces, `utf8mb4_bin` orders by Unicode scalar value.
 pub fn sort_key(s: &str) -> Vec<u8> {
     let trimmed = s.trim_end_matches(' ');
-    let mut key = Vec::with_capacity(trimmed.len() * 3);
+    weight_string(trimmed)
+}
 
-    for ch in trimmed.chars() {
+/// Returns MySQL `WEIGHT_STRING()`-style bytes for `utf8mb4_bin`.
+pub fn weight_string(s: &str) -> Vec<u8> {
+    let mut key = Vec::with_capacity(s.len() * 3);
+
+    for ch in s.chars() {
         append_weight(&mut key, ch as u32);
     }
 
@@ -59,7 +64,7 @@ fn compare_pad_space_weights(left: &[u32], right: &[u32]) -> Ordering {
 
 #[cfg(test)]
 mod tests {
-    use super::{compare, sort_key};
+    use super::{compare, sort_key, weight_string};
     use core::cmp::Ordering;
 
     #[test]
@@ -71,6 +76,7 @@ mod tests {
     #[test]
     fn trims_only_ascii_space_for_pad_space_semantics() {
         assert_eq!(sort_key("a "), sort_key("a"));
+        assert_ne!(weight_string("a "), weight_string("a"));
         assert_ne!(sort_key("a\u{00a0}"), sort_key("a"));
     }
 

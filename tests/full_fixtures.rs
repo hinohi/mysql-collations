@@ -57,12 +57,8 @@ fn assert_weight_fixture_file<C: Collation>(mysql_version: &str, path: &str) {
             fixture.case
         );
 
-        if is_pad_space_weight_case::<C>(&fixture) {
-            continue;
-        }
-
         assert_eq!(
-            C::sort_key(&fixture.text),
+            C::weight_string(&fixture.text),
             decode_hex(&fixture.weight_hex),
             "{} weight fixture for line {} case {} ({:?})",
             C::NAME,
@@ -91,13 +87,5 @@ fn hex_digit(byte: u8) -> u8 {
         b'a'..=b'f' => byte - b'a' + 10,
         b'A'..=b'F' => byte - b'A' + 10,
         _ => panic!("invalid hex digit: {byte}"),
-    }
-}
-
-fn is_pad_space_weight_case<C: Collation>(fixture: &WeightFixture) -> bool {
-    match C::NAME {
-        "utf8mb4_bin" => fixture.text.ends_with(' '),
-        "utf8mb4_unicode_ci" => fixture.weight_hex.ends_with("0209"),
-        _ => false,
     }
 }

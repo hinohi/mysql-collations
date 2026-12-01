@@ -23,6 +23,26 @@ planned for `utf8mb4_general_ci` and `utf8mb4_0900_ai_ci`.
   checked against MySQL 5.7/8.0 fixtures and full single-character sweeps.
 - License: undecided.
 
+## Usage
+
+```rust
+use mysql_collations::Utf8mb4UnicodeCi;
+
+assert!(Utf8mb4UnicodeCi::eq("ß", "ss"));
+assert!(Utf8mb4UnicodeCi::eq("🍣", "🍺"));
+assert_eq!(
+    Utf8mb4UnicodeCi::weight_string("ß"),
+    Utf8mb4UnicodeCi::weight_string("ss"),
+);
+```
+
+`sort_key()` returns a finite comparison key and trims trailing collation-space
+weights for PAD SPACE semantics. Use `compare()` for ordering and
+`weight_string()` when you need MySQL `WEIGHT_STRING()`-style bytes.
+
+MySQL 5.7 and 8.0 show identical behavior for both collations, so each
+collation has a single implementation.
+
 ## Project layout
 
 - `src/`: crate API and collation implementations.

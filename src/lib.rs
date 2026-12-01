@@ -3,6 +3,13 @@
 //! This crate starts with the `utf8mb4` collations that matter when moving
 //! MySQL-backed systems to Rust and SQLite. The implementation deliberately
 //! treats MySQL as a test oracle, not as a source for copied tables or code.
+//!
+//! ```
+//! use mysql_collations::Utf8mb4UnicodeCi;
+//!
+//! assert!(Utf8mb4UnicodeCi::eq("ß", "ss"));
+//! assert!(Utf8mb4UnicodeCi::eq("🍣", "🍺"));
+//! ```
 
 use core::cmp::Ordering;
 
@@ -16,12 +23,21 @@ pub trait Collation {
     /// MySQL collation name.
     const NAME: &'static str;
 
-    /// Returns the finite weight sequence used by this collation.
+    /// Returns this collation's finite comparison key.
     ///
-    /// PAD SPACE comparison may need virtual trailing spaces, so callers should
-    /// use [`Collation::compare`] for ordering. This output is not yet promised
-    /// to be a byte-for-byte match for MySQL's `WEIGHT_STRING()` output.
+    /// The key omits trailing collation-space weights for PAD SPACE collations.
+    /// PAD SPACE ordering may still need virtual trailing spaces, so callers
+    /// should use [`Collation::compare`] for ordering.
     fn sort_key(s: &str) -> Vec<u8>;
+
+    /// Returns MySQL `WEIGHT_STRING()`-style bytes for this collation.
+    ///
+    /// Unlike [`Collation::sort_key`], this preserves explicit trailing
+    /// collation-space weights. The output is checked against MySQL 5.7/8.0
+    /// fixtures for the implemented collations.
+    fn weight_string(s: &str) -> Vec<u8> {
+        Self::sort_key(s)
+    }
 
     /// Compares two strings using this collation.
     fn compare(left: &str, right: &str) -> Ordering {
@@ -38,11 +54,40 @@ pub trait Collation {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4Bin;
 
+impl Utf8mb4Bin {
+    /// MySQL collation name.
+    pub const NAME: &'static str = <Self as Collation>::NAME;
+
+    /// Returns this collation's finite comparison key.
+    pub fn sort_key(s: &str) -> Vec<u8> {
+        <Self as Collation>::sort_key(s)
+    }
+
+    /// Returns MySQL `WEIGHT_STRING()`-style bytes for this collation.
+    pub fn weight_string(s: &str) -> Vec<u8> {
+        <Self as Collation>::weight_string(s)
+    }
+
+    /// Compares two strings using this collation.
+    pub fn compare(left: &str, right: &str) -> Ordering {
+        <Self as Collation>::compare(left, right)
+    }
+
+    /// Tests equality using this collation.
+    pub fn eq(left: &str, right: &str) -> bool {
+        <Self as Collation>::eq(left, right)
+    }
+}
+
 impl Collation for Utf8mb4Bin {
     const NAME: &'static str = "utf8mb4_bin";
 
     fn sort_key(s: &str) -> Vec<u8> {
         utf8mb4_bin::sort_key(s)
+    }
+
+    fn weight_string(s: &str) -> Vec<u8> {
+        utf8mb4_bin::weight_string(s)
     }
 
     fn compare(left: &str, right: &str) -> Ordering {
@@ -54,11 +99,40 @@ impl Collation for Utf8mb4Bin {
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4UnicodeCi;
 
+impl Utf8mb4UnicodeCi {
+    /// MySQL collation name.
+    pub const NAME: &'static str = <Self as Collation>::NAME;
+
+    /// Returns this collation's finite comparison key.
+    pub fn sort_key(s: &str) -> Vec<u8> {
+        <Self as Collation>::sort_key(s)
+    }
+
+    /// Returns MySQL `WEIGHT_STRING()`-style bytes for this collation.
+    pub fn weight_string(s: &str) -> Vec<u8> {
+        <Self as Collation>::weight_string(s)
+    }
+
+    /// Compares two strings using this collation.
+    pub fn compare(left: &str, right: &str) -> Ordering {
+        <Self as Collation>::compare(left, right)
+    }
+
+    /// Tests equality using this collation.
+    pub fn eq(left: &str, right: &str) -> bool {
+        <Self as Collation>::eq(left, right)
+    }
+}
+
 impl Collation for Utf8mb4UnicodeCi {
     const NAME: &'static str = "utf8mb4_unicode_ci";
 
     fn sort_key(s: &str) -> Vec<u8> {
         utf8mb4_unicode_ci::sort_key(s)
+    }
+
+    fn weight_string(s: &str) -> Vec<u8> {
+        utf8mb4_unicode_ci::weight_string(s)
     }
 
     fn compare(left: &str, right: &str) -> Ordering {
@@ -68,7 +142,7 @@ impl Collation for Utf8mb4UnicodeCi {
 
 #[cfg(test)]
 mod tests {
-    use super::{Collation, Utf8mb4Bin, Utf8mb4UnicodeCi};
+    use super::{Utf8mb4Bin, Utf8mb4UnicodeCi};
     use core::cmp::Ordering;
 
     #[test]

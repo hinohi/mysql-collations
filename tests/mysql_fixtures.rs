@@ -41,16 +41,16 @@ fn utf8mb4_unicode_ci_matches_mysql_pair_fixtures() {
 }
 
 #[test]
-fn utf8mb4_bin_finite_sort_keys_match_mysql_weights_except_pad_space_cases() {
+fn utf8mb4_bin_weight_strings_match_mysql_weights() {
     for mysql_version in MYSQL_VERSIONS {
-        assert_weight_fixtures::<Utf8mb4Bin>(mysql_version);
+        assert_weight_string_fixtures::<Utf8mb4Bin>(mysql_version);
     }
 }
 
 #[test]
-fn utf8mb4_unicode_ci_finite_sort_keys_match_mysql_weights_except_pad_space_cases() {
+fn utf8mb4_unicode_ci_weight_strings_match_mysql_weights() {
     for mysql_version in MYSQL_VERSIONS {
-        assert_weight_fixtures::<Utf8mb4UnicodeCi>(mysql_version);
+        assert_weight_string_fixtures::<Utf8mb4UnicodeCi>(mysql_version);
     }
 }
 
@@ -88,7 +88,7 @@ fn assert_pair_fixtures<C: Collation>(mysql_version: &str) {
     }
 }
 
-fn assert_weight_fixtures<C: Collation>(mysql_version: &str) {
+fn assert_weight_string_fixtures<C: Collation>(mysql_version: &str) {
     let path = fixture_path(mysql_version, C::NAME, "weights");
     for fixture in load_weight_fixtures(path) {
         assert_fixture_header::<C>(mysql_version, &fixture.mysql_version, &fixture.collation);
@@ -100,12 +100,8 @@ fn assert_weight_fixtures<C: Collation>(mysql_version: &str) {
             fixture.case
         );
 
-        if is_pad_space_weight_case::<C>(&fixture) {
-            continue;
-        }
-
         assert_eq!(
-            C::sort_key(&fixture.text),
+            C::weight_string(&fixture.text),
             decode_hex(&fixture.weight_hex),
             "{} weight fixture for case {} ({:?})",
             C::NAME,
@@ -167,13 +163,5 @@ fn hex_digit(byte: u8) -> u8 {
         b'a'..=b'f' => byte - b'a' + 10,
         b'A'..=b'F' => byte - b'A' + 10,
         _ => panic!("invalid hex digit: {byte}"),
-    }
-}
-
-fn is_pad_space_weight_case<C: Collation>(fixture: &WeightFixture) -> bool {
-    match C::NAME {
-        "utf8mb4_bin" => fixture.text.ends_with(' '),
-        "utf8mb4_unicode_ci" => fixture.weight_hex.ends_with("0209"),
-        _ => false,
     }
 }

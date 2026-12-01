@@ -16,6 +16,13 @@ const UNKNOWN_PRIMARY_WEIGHT: u16 = 0xFFFD;
 /// case-insensitive comparison. Trailing U+0020 spaces are trimmed for PAD
 /// SPACE semantics.
 pub fn sort_key(s: &str) -> Vec<u8> {
+    let mut weights = weights(s);
+    trim_pad_space_weights(&mut weights);
+    encode_weights(&weights)
+}
+
+/// Returns MySQL `WEIGHT_STRING()`-style bytes for `utf8mb4_unicode_ci`.
+pub fn weight_string(s: &str) -> Vec<u8> {
     encode_weights(&weights(s))
 }
 
@@ -38,7 +45,6 @@ fn weights(s: &str) -> Vec<u16> {
         index += 1;
     }
 
-    trim_pad_space_weights(&mut weights);
     weights
 }
 
@@ -113,7 +119,7 @@ fn encode_weights(weights: &[u16]) -> Vec<u8> {
 
 #[cfg(test)]
 mod tests {
-    use super::{compare, sort_key};
+    use super::{compare, sort_key, weight_string};
     use core::cmp::Ordering;
 
     #[test]
@@ -139,6 +145,8 @@ mod tests {
     fn trims_trailing_collation_spaces_for_pad_space_semantics() {
         assert_eq!(sort_key("a "), sort_key("a"));
         assert_eq!(sort_key("a\u{00a0}"), sort_key("a"));
+        assert_ne!(weight_string("a "), weight_string("a"));
+        assert_ne!(weight_string("a\u{00a0}"), weight_string("a"));
         assert_ne!(sort_key("a\t"), sort_key("a"));
     }
 
