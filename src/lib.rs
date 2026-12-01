@@ -14,6 +14,7 @@
 use core::cmp::Ordering;
 
 pub mod utf8mb4_bin;
+pub mod utf8mb4_general_ci;
 pub mod utf8mb4_unicode_ci;
 
 mod generated;
@@ -137,6 +138,51 @@ impl Collation for Utf8mb4UnicodeCi {
 
     fn compare(left: &str, right: &str) -> Ordering {
         utf8mb4_unicode_ci::compare(left, right)
+    }
+}
+
+/// MySQL `utf8mb4_general_ci`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Utf8mb4GeneralCi;
+
+impl Utf8mb4GeneralCi {
+    /// MySQL collation name.
+    pub const NAME: &'static str = <Self as Collation>::NAME;
+
+    /// Returns this collation's finite comparison key.
+    pub fn sort_key(s: &str) -> Vec<u8> {
+        <Self as Collation>::sort_key(s)
+    }
+
+    /// Returns MySQL `WEIGHT_STRING()`-style bytes for this collation.
+    pub fn weight_string(s: &str) -> Vec<u8> {
+        <Self as Collation>::weight_string(s)
+    }
+
+    /// Compares two strings using this collation.
+    pub fn compare(left: &str, right: &str) -> Ordering {
+        <Self as Collation>::compare(left, right)
+    }
+
+    /// Tests equality using this collation.
+    pub fn eq(left: &str, right: &str) -> bool {
+        <Self as Collation>::eq(left, right)
+    }
+}
+
+impl Collation for Utf8mb4GeneralCi {
+    const NAME: &'static str = "utf8mb4_general_ci";
+
+    fn sort_key(s: &str) -> Vec<u8> {
+        utf8mb4_general_ci::sort_key(s)
+    }
+
+    fn weight_string(s: &str) -> Vec<u8> {
+        utf8mb4_general_ci::weight_string(s)
+    }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        utf8mb4_general_ci::compare(left, right)
     }
 }
 

@@ -1,7 +1,7 @@
 use core::cmp::Ordering;
 use std::collections::HashMap;
 
-use mysql_collations::{Collation, Utf8mb4Bin, Utf8mb4UnicodeCi};
+use mysql_collations::{Collation, Utf8mb4Bin, Utf8mb4GeneralCi, Utf8mb4UnicodeCi};
 use serde::Deserialize;
 
 const MYSQL_VERSION: &str = "8.4";
@@ -34,6 +34,11 @@ fn utf8mb4_bin_matches_mysql() {
 #[test]
 fn utf8mb4_unicode_ci_matches_mysql() {
     assert_fixtures::<Utf8mb4UnicodeCi>();
+}
+
+#[test]
+fn utf8mb4_general_ci_matches_mysql() {
+    assert_fixtures::<Utf8mb4GeneralCi>();
 }
 
 fn assert_fixtures<C: Collation>() {
