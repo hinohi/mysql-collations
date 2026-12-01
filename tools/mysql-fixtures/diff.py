@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import itertools
 import json
 import pathlib
 from typing import Any
@@ -55,14 +56,14 @@ def compare_jsonl(left: pathlib.Path, right: pathlib.Path, limit: int) -> int:
         right.open(encoding="utf-8") as right_in,
     ):
         for line_number, (left_line, right_line) in enumerate(
-            zip(left_in, right_in, strict=False),
+            itertools.zip_longest(left_in, right_in),
             start=1,
         ):
-            if not left_line:
+            if left_line is None:
                 print(f"{left.name}:{line_number}: extra right row")
                 mismatches += 1
                 continue
-            if not right_line:
+            if right_line is None:
                 print(f"{left.name}:{line_number}: extra left row")
                 mismatches += 1
                 continue
