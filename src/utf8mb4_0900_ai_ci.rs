@@ -1,11 +1,13 @@
 //! Implementation of MySQL `utf8mb4_0900_ai_ci` comparison semantics.
 
-use core::cmp::Ordering;
-
 use crate::Collation;
 use crate::generated::uca900;
 
 /// MySQL `utf8mb4_0900_ai_ci`.
+///
+/// Uses UCA 9.0.0 DUCET primary weights per code point without DUCET
+/// contractions. It is a NO PAD collation, so trailing spaces are significant
+/// and the sort key equals the `WEIGHT_STRING()` bytes.
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4_0900AiCi;
 
@@ -13,11 +15,7 @@ impl Collation for Utf8mb4_0900AiCi {
     const NAME: &'static str = "utf8mb4_0900_ai_ci";
 
     fn sort_key(s: &str) -> Vec<u8> {
-        sort_key(s)
-    }
-
-    fn compare(left: &str, right: &str) -> Ordering {
-        compare(left, right)
+        weights(s).into_iter().flat_map(u16::to_be_bytes).collect()
     }
 }
 
@@ -48,29 +46,6 @@ const HAN_EXTENSIONS: &[(u32, u32)] = &[
     (0x2B740, 0x2B81D),
     (0x2B820, 0x2CEA1),
 ];
-
-/// Returns a comparison key for `utf8mb4_0900_ai_ci`.
-///
-/// MySQL `utf8mb4_0900_ai_ci` uses UCA 9.0.0 DUCET primary weights per code
-/// point without DUCET contractions. It is a NO PAD collation, so trailing
-/// spaces are significant and the key equals [`weight_string`].
-fn sort_key(s: &str) -> Vec<u8> {
-    weight_string(s)
-}
-
-/// Returns MySQL `WEIGHT_STRING()`-style bytes for `utf8mb4_0900_ai_ci`.
-fn weight_string(s: &str) -> Vec<u8> {
-    let mut key = Vec::with_capacity(s.len() * 2);
-    for weight in weights(s) {
-        key.extend_from_slice(&weight.to_be_bytes());
-    }
-    key
-}
-
-/// Compares two strings using `utf8mb4_0900_ai_ci`.
-fn compare(left: &str, right: &str) -> Ordering {
-    weights(left).cmp(&weights(right))
-}
 
 fn weights(s: &str) -> Vec<u16> {
     let mut weights = Vec::with_capacity(s.len());
@@ -133,44 +108,45 @@ fn is_core_han(codepoint: u32) -> bool {
 
 #[cfg(test)]
 mod tests {
-    use super::{compare, sort_key, weight_string};
+    use super::Utf8mb4_0900AiCi as C;
+    use crate::Collation;
     use core::cmp::Ordering;
 
     #[test]
     fn ignores_accents_and_case() {
-        assert_eq!(sort_key("a"), sort_key("A"));
-        assert_eq!(sort_key("a"), sort_key("á"));
-        assert_eq!(sort_key("ä"), sort_key("a\u{0308}"));
-        assert_eq!(sort_key("ß"), sort_key("ss"));
+        assert_eq!(C::sort_key("a"), C::sort_key("A"));
+        assert_eq!(C::sort_key("a"), C::sort_key("á"));
+        assert_eq!(C::sort_key("ä"), C::sort_key("a\u{0308}"));
+        assert_eq!(C::sort_key("ß"), C::sort_key("ss"));
     }
 
     #[test]
     fn uses_no_pad_semantics() {
-        assert_ne!(sort_key("a "), sort_key("a"));
-        assert_eq!(compare("a", "a "), Ordering::Less);
+        assert_ne!(C::sort_key("a "), C::sort_key("a"));
+        assert_eq!(C::compare("a", "a "), Ordering::Less);
     }
 
     #[test]
     fn decomposes_hangul_syllables() {
-        assert_eq!(sort_key("가"), sort_key("\u{1100}\u{1161}"));
-        assert_eq!(sort_key("각"), sort_key("\u{1100}\u{1161}\u{11A8}"));
+        assert_eq!(C::sort_key("가"), C::sort_key("\u{1100}\u{1161}"));
+        assert_eq!(C::sort_key("각"), C::sort_key("\u{1100}\u{1161}\u{11A8}"));
     }
 
     #[test]
     fn does_not_apply_ducet_contractions() {
-        assert_eq!(weight_string("l\u{00B7}"), vec![0x1D, 0x77, 0x02, 0x8B]);
+        assert_eq!(C::weight_string("l\u{00B7}"), vec![0x1D, 0x77, 0x02, 0x8B]);
     }
 
     #[test]
     fn uses_implicit_weights() {
-        assert_eq!(weight_string("水"), vec![0xFB, 0x40, 0xEC, 0x34]);
-        assert_eq!(weight_string("\u{20000}"), vec![0xFB, 0x84, 0x80, 0x00]);
-        assert_eq!(weight_string("\u{17000}"), vec![0xFB, 0x00, 0x80, 0x00]);
-        assert_eq!(weight_string("\u{10FFFF}"), vec![0xFB, 0xE1, 0xFF, 0xFF]);
+        assert_eq!(C::weight_string("水"), vec![0xFB, 0x40, 0xEC, 0x34]);
+        assert_eq!(C::weight_string("\u{20000}"), vec![0xFB, 0x84, 0x80, 0x00]);
+        assert_eq!(C::weight_string("\u{17000}"), vec![0xFB, 0x00, 0x80, 0x00]);
+        assert_eq!(C::weight_string("\u{10FFFF}"), vec![0xFB, 0xE1, 0xFF, 0xFF]);
     }
 
     #[test]
     fn weights_emoji() {
-        assert_ne!(sort_key("🍣"), sort_key("🍺"));
+        assert_ne!(C::sort_key("🍣"), C::sort_key("🍺"));
     }
 }
