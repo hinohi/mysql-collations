@@ -14,6 +14,7 @@
 use core::cmp::Ordering;
 
 mod generated;
+mod pad_space;
 mod utf8mb4_0900_ai_ci;
 mod utf8mb4_bin;
 mod utf8mb4_general_ci;
@@ -46,14 +47,22 @@ pub trait Collation {
     }
 
     /// Compares two strings using this collation.
-    fn compare(left: &str, right: &str) -> Ordering {
-        Self::sort_key(left).cmp(&Self::sort_key(right))
-    }
+    fn compare(left: &str, right: &str) -> Ordering;
 
     /// Tests equality using this collation.
     fn eq(left: &str, right: &str) -> bool {
         Self::compare(left, right).is_eq()
     }
+}
+
+/// Encodes 16-bit weights as big-endian bytes into a key with the given
+/// initial capacity in bytes.
+fn encode_weights(weights: impl Iterator<Item = u16>, capacity: usize) -> Vec<u8> {
+    let mut key = Vec::with_capacity(capacity);
+    // `for_each` lets nested `flat_map` iterators fold internally, which is
+    // much faster than pulling them one weight at a time through `collect`.
+    weights.for_each(|weight| key.extend_from_slice(&weight.to_be_bytes()));
+    key
 }
 
 #[cfg(test)]

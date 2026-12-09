@@ -1,7 +1,9 @@
 //! Implementation of MySQL `utf8mb4_0900_ai_ci` comparison semantics.
 
-use crate::Collation;
+use core::cmp::Ordering;
+
 use crate::generated::uca900;
+use crate::{Collation, encode_weights};
 
 /// MySQL `utf8mb4_0900_ai_ci`.
 ///
@@ -15,7 +17,11 @@ impl Collation for Utf8mb4_0900AiCi {
     const NAME: &'static str = "utf8mb4_0900_ai_ci";
 
     fn sort_key(s: &str) -> Vec<u8> {
-        weights(s).into_iter().flat_map(u16::to_be_bytes).collect()
+        encode_weights(weights(s), s.len() * 2)
+    }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        weights(left).cmp(weights(right))
     }
 }
 
@@ -47,37 +53,31 @@ const HAN_EXTENSIONS: &[(u32, u32)] = &[
     (0x2B820, 0x2CEA1),
 ];
 
-fn weights(s: &str) -> Vec<u16> {
-    let mut weights = Vec::with_capacity(s.len());
-    for ch in s.chars() {
-        let codepoint = ch as u32;
-        if (HANGUL_SYLLABLE_FIRST..=HANGUL_SYLLABLE_LAST).contains(&codepoint) {
-            append_hangul_weights(&mut weights, codepoint);
-        } else {
-            append_codepoint_weights(&mut weights, codepoint);
-        }
-    }
-    weights
+fn weights(s: &str) -> impl Iterator<Item = u16> {
+    s.chars().flat_map(decompose).flat_map(codepoint_weights)
 }
 
-fn append_hangul_weights(weights: &mut Vec<u16>, codepoint: u32) {
+/// Returns the conjoining jamo of a Hangul syllable, or the code point itself.
+fn decompose(ch: char) -> impl Iterator<Item = u32> {
+    let codepoint = ch as u32;
+    if !(HANGUL_SYLLABLE_FIRST..=HANGUL_SYLLABLE_LAST).contains(&codepoint) {
+        return [codepoint, 0, 0].into_iter().take(1);
+    }
+
     let index = codepoint - HANGUL_SYLLABLE_FIRST;
     let l = HANGUL_L_BASE + index / (HANGUL_V_COUNT * HANGUL_T_COUNT);
     let v = HANGUL_V_BASE + (index % (HANGUL_V_COUNT * HANGUL_T_COUNT)) / HANGUL_T_COUNT;
     let t = HANGUL_T_BASE + index % HANGUL_T_COUNT;
-
-    append_codepoint_weights(weights, l);
-    append_codepoint_weights(weights, v);
-    if t != HANGUL_T_BASE {
-        append_codepoint_weights(weights, t);
-    }
+    let len = if t == HANGUL_T_BASE { 2 } else { 3 };
+    [l, v, t].into_iter().take(len)
 }
 
-fn append_codepoint_weights(weights: &mut Vec<u16>, codepoint: u32) {
-    match uca900::SINGLETONS.get(codepoint) {
-        Some(singleton_weights) => weights.extend_from_slice(singleton_weights),
-        None => weights.extend_from_slice(&implicit_weights(codepoint)),
-    }
+fn codepoint_weights(codepoint: u32) -> impl Iterator<Item = u16> {
+    let (table, implicit) = match uca900::SINGLETONS.get(codepoint) {
+        Some(table) => (table, None),
+        None => (&[][..], Some(implicit_weights(codepoint))),
+    };
+    table.iter().copied().chain(implicit.into_iter().flatten())
 }
 
 fn implicit_weights(codepoint: u32) -> [u16; 2] {

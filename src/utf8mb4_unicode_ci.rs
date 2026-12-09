@@ -2,8 +2,8 @@
 
 use core::cmp::Ordering;
 
-use crate::Collation;
 use crate::generated::uca400;
+use crate::{Collation, encode_weights, pad_space};
 
 /// MySQL `utf8mb4_unicode_ci`.
 ///
@@ -18,104 +18,47 @@ impl Collation for Utf8mb4UnicodeCi {
     const NAME: &'static str = "utf8mb4_unicode_ci";
 
     fn sort_key(s: &str) -> Vec<u8> {
-        let mut weights = weights(s);
-        trim_pad_space_weights(&mut weights);
-        encode_weights(&weights)
+        pad_space::trim_trailing(Self::weight_string(s), &SPACE_PRIMARY_WEIGHT.to_be_bytes())
     }
 
     fn weight_string(s: &str) -> Vec<u8> {
-        encode_weights(&weights(s))
+        encode_weights(weights(s), s.len() * 2)
     }
 
     fn compare(left: &str, right: &str) -> Ordering {
-        compare_pad_space_weights(&weights(left), &weights(right))
+        pad_space::compare(weights(left), weights(right), SPACE_PRIMARY_WEIGHT)
     }
 }
 
 const SPACE_PRIMARY_WEIGHT: u16 = 0x0209;
 const UNKNOWN_PRIMARY_WEIGHT: u16 = 0xFFFD;
 
-fn weights(s: &str) -> Vec<u16> {
-    let chars: Vec<char> = s.chars().collect();
-    let mut weights = Vec::with_capacity(chars.len());
-    let mut index = 0;
-
-    while index < chars.len() {
-        if let Some(single_weights) = lookup_single(chars[index]) {
-            weights.extend_from_slice(single_weights);
-        } else {
-            append_implicit_or_unknown_weight(&mut weights, chars[index]);
-        }
-        index += 1;
-    }
-
-    weights
+fn weights(s: &str) -> impl Iterator<Item = u16> {
+    s.chars().flat_map(char_weights)
 }
 
-fn lookup_single(ch: char) -> Option<&'static [u16]> {
-    let codepoint = u16::try_from(ch as u32).ok()?;
-    uca400::SINGLETONS.get(codepoint)
-}
-
-fn append_implicit_or_unknown_weight(weights: &mut Vec<u16>, ch: char) {
-    let codepoint = ch as u32;
-    if let Some((lead, trail)) = implicit_bmp_weight(codepoint) {
-        weights.push(lead);
-        weights.push(trail);
-    } else {
-        weights.push(UNKNOWN_PRIMARY_WEIGHT);
-    }
-}
-
-fn implicit_bmp_weight(codepoint: u32) -> Option<(u16, u16)> {
-    if codepoint > 0xFFFF {
-        return None;
-    }
-
-    let (lead_base, trail) = if (0x3400..=0x4DB5).contains(&codepoint) {
-        (0xFB80, implicit_trail(codepoint))
-    } else if (0x4E00..=0x9FA5).contains(&codepoint) {
-        (0xFB40, implicit_trail(codepoint))
-    } else {
-        (0xFBC0, implicit_trail(codepoint))
+/// Returns the table weights of a BMP character, the implicit weights of an
+/// unlisted one, or the unknown weight of a supplementary character.
+fn char_weights(ch: char) -> impl Iterator<Item = u16> {
+    let (table, implicit) = match u16::try_from(ch as u32) {
+        Ok(codepoint) => match uca400::SINGLETONS.get(codepoint) {
+            Some(table) => (table, None),
+            None => (&[][..], Some(implicit_weights(codepoint))),
+        },
+        Err(_) => (&[UNKNOWN_PRIMARY_WEIGHT][..], None),
     };
-
-    Some((lead_base + ((codepoint >> 15) as u16), trail))
+    table.iter().copied().chain(implicit.into_iter().flatten())
 }
 
-fn implicit_trail(codepoint: u32) -> u16 {
-    if codepoint < 0x8000 {
-        (codepoint as u16).wrapping_add(0x8000)
+fn implicit_weights(codepoint: u16) -> [u16; 2] {
+    let lead_base = if (0x3400..=0x4DB5).contains(&codepoint) {
+        0xFB80
+    } else if (0x4E00..=0x9FA5).contains(&codepoint) {
+        0xFB40
     } else {
-        codepoint as u16
-    }
-}
-
-fn trim_pad_space_weights(weights: &mut Vec<u16>) {
-    while weights.last() == Some(&SPACE_PRIMARY_WEIGHT) {
-        weights.pop();
-    }
-}
-
-fn compare_pad_space_weights(left: &[u16], right: &[u16]) -> Ordering {
-    let len = left.len().max(right.len());
-    for index in 0..len {
-        let left_weight = left.get(index).copied().unwrap_or(SPACE_PRIMARY_WEIGHT);
-        let right_weight = right.get(index).copied().unwrap_or(SPACE_PRIMARY_WEIGHT);
-        match left_weight.cmp(&right_weight) {
-            Ordering::Equal => {}
-            ordering => return ordering,
-        }
-    }
-    Ordering::Equal
-}
-
-fn encode_weights(weights: &[u16]) -> Vec<u8> {
-    let mut key = Vec::with_capacity(weights.len() * 2);
-    for weight in weights {
-        key.extend_from_slice(&weight.to_be_bytes());
-    }
-    key
+        0xFBC0
+    };
+    [lead_base + (codepoint >> 15), codepoint | 0x8000]
 }
 
 #[cfg(test)]

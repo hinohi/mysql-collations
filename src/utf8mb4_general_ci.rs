@@ -2,8 +2,8 @@
 
 use core::cmp::Ordering;
 
-use crate::Collation;
 use crate::generated::general_ci;
+use crate::{Collation, encode_weights, pad_space};
 
 /// MySQL `utf8mb4_general_ci`.
 ///
@@ -18,38 +18,23 @@ impl Collation for Utf8mb4GeneralCi {
     const NAME: &'static str = "utf8mb4_general_ci";
 
     fn sort_key(s: &str) -> Vec<u8> {
-        let mut weights = weights(s);
-        while weights.last() == Some(&SPACE_WEIGHT) {
-            weights.pop();
-        }
-        encode_weights(&weights)
+        pad_space::trim_trailing(Self::weight_string(s), &SPACE_WEIGHT.to_be_bytes())
     }
 
     fn weight_string(s: &str) -> Vec<u8> {
-        encode_weights(&weights(s))
+        encode_weights(weights(s), s.len() * 2)
     }
 
     fn compare(left: &str, right: &str) -> Ordering {
-        let left = weights(left);
-        let right = weights(right);
-        let len = left.len().max(right.len());
-        for index in 0..len {
-            let left_weight = left.get(index).copied().unwrap_or(SPACE_WEIGHT);
-            let right_weight = right.get(index).copied().unwrap_or(SPACE_WEIGHT);
-            match left_weight.cmp(&right_weight) {
-                Ordering::Equal => {}
-                ordering => return ordering,
-            }
-        }
-        Ordering::Equal
+        pad_space::compare(weights(left), weights(right), SPACE_WEIGHT)
     }
 }
 
 const SPACE_WEIGHT: u16 = 0x0020;
 const SUPPLEMENTARY_WEIGHT: u16 = 0xFFFD;
 
-fn weights(s: &str) -> Vec<u16> {
-    s.chars().map(weight).collect()
+fn weights(s: &str) -> impl Iterator<Item = u16> {
+    s.chars().map(weight)
 }
 
 fn weight(ch: char) -> u16 {
@@ -60,14 +45,6 @@ fn weight(ch: char) -> u16 {
         Ok(index) => general_ci::WEIGHTS[index].1,
         Err(_) => codepoint,
     }
-}
-
-fn encode_weights(weights: &[u16]) -> Vec<u8> {
-    let mut key = Vec::with_capacity(weights.len() * 2);
-    for weight in weights {
-        key.extend_from_slice(&weight.to_be_bytes());
-    }
-    key
 }
 
 #[cfg(test)]
