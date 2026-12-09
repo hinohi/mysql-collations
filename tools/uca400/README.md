@@ -20,7 +20,12 @@ python3 tools/uca400/generate.py \
 The generated Rust file contains only primary weights. Secondary and tertiary
 weights are intentionally discarded for `utf8mb4_unicode_ci` comparison.
 
-The singleton table is written as flat arrays of sorted BMP code points, `u16`
-offsets and concatenated weights. They hold no pointers, so loading the library
+Only single BMP code points with at most 8 primary weights are emitted. MySQL
+8.4 `utf8mb4_unicode_ci` applies no contractions, weighs supplementary
+characters as U+FFFD, and gives longer expansions (only U+FDFA) implicit
+weights.
+
+The table is written as flat arrays of sorted code points, `u16` offsets and
+concatenated weights. They hold no pointers, so loading the library
 needs no relocation per entry. The script formats its output with `rustfmt`,
 which must be on `PATH`.

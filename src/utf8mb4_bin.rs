@@ -2,7 +2,7 @@
 
 use core::cmp::Ordering;
 
-use crate::Collation;
+use crate::{Collation, pad_space};
 
 /// MySQL `utf8mb4_bin`.
 ///
@@ -27,27 +27,8 @@ impl Collation for Utf8mb4Bin {
     }
 
     fn compare(left: &str, right: &str) -> Ordering {
-        compare_pad_space_weights(&scalar_weights(left), &scalar_weights(right))
+        pad_space::compare(left.chars(), right.chars(), ' ')
     }
-}
-
-const PAD_SPACE: u32 = 0x20;
-
-fn scalar_weights(s: &str) -> Vec<u32> {
-    s.chars().map(u32::from).collect()
-}
-
-fn compare_pad_space_weights(left: &[u32], right: &[u32]) -> Ordering {
-    let len = left.len().max(right.len());
-    for index in 0..len {
-        let left_weight = left.get(index).copied().unwrap_or(PAD_SPACE);
-        let right_weight = right.get(index).copied().unwrap_or(PAD_SPACE);
-        match left_weight.cmp(&right_weight) {
-            Ordering::Equal => {}
-            ordering => return ordering,
-        }
-    }
-    Ordering::Equal
 }
 
 #[cfg(test)]
