@@ -53,11 +53,8 @@ fn weights(s: &str) -> Vec<u16> {
 }
 
 fn lookup_single(ch: char) -> Option<&'static [u16]> {
-    let codepoint = ch as u32;
-    uca400::SINGLETONS
-        .binary_search_by_key(&codepoint, |(candidate, _)| *candidate)
-        .ok()
-        .map(|index| uca400::SINGLETONS[index].1)
+    let codepoint = u16::try_from(ch as u32).ok()?;
+    uca400::SINGLETONS.get(codepoint)
 }
 
 fn append_implicit_or_unknown_weight(weights: &mut Vec<u16>, ch: char) {
