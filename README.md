@@ -28,7 +28,7 @@ single-character sweep. License: undecided.
 ## Usage
 
 ```rust
-use mysql_collations::{Utf8mb4_0900AiCi, Utf8mb4GeneralCi, Utf8mb4UnicodeCi};
+use mysql_collations::{Collation, Utf8mb4_0900AiCi, Utf8mb4GeneralCi, Utf8mb4UnicodeCi};
 
 assert!(Utf8mb4UnicodeCi::eq("ß", "ss"));
 assert!(Utf8mb4UnicodeCi::eq("🍣", "🍺"));

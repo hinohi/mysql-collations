@@ -2,6 +2,28 @@
 
 use core::cmp::Ordering;
 
+use crate::Collation;
+
+/// MySQL `utf8mb4_bin`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Utf8mb4Bin;
+
+impl Collation for Utf8mb4Bin {
+    const NAME: &'static str = "utf8mb4_bin";
+
+    fn sort_key(s: &str) -> Vec<u8> {
+        sort_key(s)
+    }
+
+    fn weight_string(s: &str) -> Vec<u8> {
+        weight_string(s)
+    }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        compare(left, right)
+    }
+}
+
 const PAD_SPACE: u32 = 0x20;
 
 /// Returns a comparison key for `utf8mb4_bin`.
@@ -9,13 +31,13 @@ const PAD_SPACE: u32 = 0x20;
 /// MySQL non-binary string collations use PAD SPACE semantics by default, so
 /// trailing U+0020 spaces do not affect equality or ordering. After trimming
 /// those trailing spaces, `utf8mb4_bin` orders by Unicode scalar value.
-pub fn sort_key(s: &str) -> Vec<u8> {
+fn sort_key(s: &str) -> Vec<u8> {
     let trimmed = s.trim_end_matches(' ');
     weight_string(trimmed)
 }
 
 /// Returns MySQL `WEIGHT_STRING()`-style bytes for `utf8mb4_bin`.
-pub fn weight_string(s: &str) -> Vec<u8> {
+fn weight_string(s: &str) -> Vec<u8> {
     let mut key = Vec::with_capacity(s.len() * 3);
 
     for ch in s.chars() {
@@ -31,7 +53,7 @@ fn append_weight(key: &mut Vec<u8>, weight: u32) {
 }
 
 /// Compares two strings using `utf8mb4_bin`.
-pub fn compare(left: &str, right: &str) -> Ordering {
+fn compare(left: &str, right: &str) -> Ordering {
     let left_weights = scalar_weights(left);
     let right_weights = scalar_weights(right);
     compare_pad_space_weights(&left_weights, &right_weights)

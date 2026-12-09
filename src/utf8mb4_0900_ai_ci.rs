@@ -2,9 +2,24 @@
 
 use core::cmp::Ordering;
 
+use crate::Collation;
 use crate::generated::uca900;
 
-pub const NAME: &str = "utf8mb4_0900_ai_ci";
+/// MySQL `utf8mb4_0900_ai_ci`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Utf8mb4_0900AiCi;
+
+impl Collation for Utf8mb4_0900AiCi {
+    const NAME: &'static str = "utf8mb4_0900_ai_ci";
+
+    fn sort_key(s: &str) -> Vec<u8> {
+        sort_key(s)
+    }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        compare(left, right)
+    }
+}
 
 const HANGUL_SYLLABLE_FIRST: u32 = 0xAC00;
 /// MySQL decomposes the whole U+AC00..U+D7AF block, including the unassigned
@@ -39,12 +54,12 @@ const HAN_EXTENSIONS: &[(u32, u32)] = &[
 /// MySQL `utf8mb4_0900_ai_ci` uses UCA 9.0.0 DUCET primary weights per code
 /// point without DUCET contractions. It is a NO PAD collation, so trailing
 /// spaces are significant and the key equals [`weight_string`].
-pub fn sort_key(s: &str) -> Vec<u8> {
+fn sort_key(s: &str) -> Vec<u8> {
     weight_string(s)
 }
 
 /// Returns MySQL `WEIGHT_STRING()`-style bytes for `utf8mb4_0900_ai_ci`.
-pub fn weight_string(s: &str) -> Vec<u8> {
+fn weight_string(s: &str) -> Vec<u8> {
     let mut key = Vec::with_capacity(s.len() * 2);
     for weight in weights(s) {
         key.extend_from_slice(&weight.to_be_bytes());
@@ -53,7 +68,7 @@ pub fn weight_string(s: &str) -> Vec<u8> {
 }
 
 /// Compares two strings using `utf8mb4_0900_ai_ci`.
-pub fn compare(left: &str, right: &str) -> Ordering {
+fn compare(left: &str, right: &str) -> Ordering {
     weights(left).cmp(&weights(right))
 }
 

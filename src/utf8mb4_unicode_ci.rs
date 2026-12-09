@@ -2,9 +2,28 @@
 
 use core::cmp::Ordering;
 
+use crate::Collation;
 use crate::generated::uca400;
 
-pub const NAME: &str = "utf8mb4_unicode_ci";
+/// MySQL `utf8mb4_unicode_ci`.
+#[derive(Debug, Clone, Copy, Default)]
+pub struct Utf8mb4UnicodeCi;
+
+impl Collation for Utf8mb4UnicodeCi {
+    const NAME: &'static str = "utf8mb4_unicode_ci";
+
+    fn sort_key(s: &str) -> Vec<u8> {
+        sort_key(s)
+    }
+
+    fn weight_string(s: &str) -> Vec<u8> {
+        weight_string(s)
+    }
+
+    fn compare(left: &str, right: &str) -> Ordering {
+        compare(left, right)
+    }
+}
 
 const SPACE_PRIMARY_WEIGHT: u16 = 0x0209;
 const UNKNOWN_PRIMARY_WEIGHT: u16 = 0xFFFD;
@@ -15,19 +34,19 @@ const UNKNOWN_PRIMARY_WEIGHT: u16 = 0xFFFD;
 /// and tertiary weights are intentionally ignored for accent-insensitive and
 /// case-insensitive comparison. Trailing U+0020 spaces are trimmed for PAD
 /// SPACE semantics.
-pub fn sort_key(s: &str) -> Vec<u8> {
+fn sort_key(s: &str) -> Vec<u8> {
     let mut weights = weights(s);
     trim_pad_space_weights(&mut weights);
     encode_weights(&weights)
 }
 
 /// Returns MySQL `WEIGHT_STRING()`-style bytes for `utf8mb4_unicode_ci`.
-pub fn weight_string(s: &str) -> Vec<u8> {
+fn weight_string(s: &str) -> Vec<u8> {
     encode_weights(&weights(s))
 }
 
 /// Compares two strings using `utf8mb4_unicode_ci`.
-pub fn compare(left: &str, right: &str) -> Ordering {
+fn compare(left: &str, right: &str) -> Ordering {
     compare_pad_space_weights(&weights(left), &weights(right))
 }
 
