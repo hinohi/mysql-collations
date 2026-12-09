@@ -44,8 +44,14 @@ assert_eq!(
 trailing collation-space weights. Use `compare()` for ordering and
 `weight_string()` when you need MySQL `WEIGHT_STRING()`-style bytes.
 
+## Python
+
+Python bindings for CPython 3.15 and later live in `python/`. See
+[`python/README.md`](python/README.md).
+
 ## Project layout
 
 - `src/`: crate API and collation implementations.
+- `python/`: Python bindings.
 - `fixtures/`: checked-in behavior observed from MySQL.
 - `tools/`: data generators and fixture helpers.

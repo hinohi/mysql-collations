@@ -1,0 +1,33 @@
+[build-system]
+requires = ["maturin>=1.16,<2"]
+build-backend = "maturin"
+
+[project]
+name = "mysql-collations"
+description = "MySQL 8.4 string collations implemented in Rust"
+readme = "README.md"
+requires-python = ">=3.15"
+dynamic = ["version"]
+classifiers = [
+    "Programming Language :: Python :: 3.15",
+    "Programming Language :: Python :: Free Threading :: 3 - Stable",
+    "Programming Language :: Rust",
+    "Typing :: Typed",
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.maturin]
+module-name = "mysql_collations"
+profile = "wheel"
+
+[tool.uv]
+cache-keys = [
+    { file = "pyproject.toml" },
+    { file = "Cargo.toml" },
+    { file = "src/**/*.rs" },
+    { file = "mysql_collations.pyi" },
+    { file = "../Cargo.toml" },
+    { file = "../src/**/*.rs" },
+]

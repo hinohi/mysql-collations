@@ -1,0 +1,15 @@
+[package]
+name = "mysql-collations-python"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[lib]
+name = "mysql_collations_python"
+crate-type = ["cdylib"]
+test = false
+doctest = false
+
+[dependencies]
+mysql-collations = { path = ".." }
+pyo3 = { version = "0.30", features = ["abi3t-py315"] }
