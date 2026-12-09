@@ -74,9 +74,9 @@ fn append_hangul_weights(weights: &mut Vec<u16>, codepoint: u32) {
 }
 
 fn append_codepoint_weights(weights: &mut Vec<u16>, codepoint: u32) {
-    match uca900::SINGLETONS.binary_search_by_key(&codepoint, |(candidate, _)| *candidate) {
-        Ok(index) => weights.extend_from_slice(uca900::SINGLETONS[index].1),
-        Err(_) => weights.extend_from_slice(&implicit_weights(codepoint)),
+    match uca900::SINGLETONS.get(codepoint) {
+        Some(singleton_weights) => weights.extend_from_slice(singleton_weights),
+        None => weights.extend_from_slice(&implicit_weights(codepoint)),
     }
 }
 
