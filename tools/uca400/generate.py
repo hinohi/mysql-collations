@@ -10,6 +10,10 @@ import subprocess
 from typing import TextIO
 
 
+# MySQL gives a code point with more primary weights than this its implicit
+# weight instead.
+MAX_PRIMARY_WEIGHTS = 8
+
 COLLATION_ELEMENT_RE = re.compile(
     r"\[[.*]([0-9A-F]{4})\.[0-9A-F]{4}\.[0-9A-F]{4}\.[0-9A-F]{4}\]"
 )
@@ -17,8 +21,8 @@ COLLATION_ELEMENT_RE = re.compile(
 
 def main() -> int:
     args = parse_args()
-    singletons, sequences = parse_allkeys(pathlib.Path(args.allkeys))
-    write_rust(pathlib.Path(args.out), singletons, sequences)
+    singletons = parse_allkeys(pathlib.Path(args.allkeys))
+    write_rust(pathlib.Path(args.out), singletons)
     return 0
 
 
@@ -29,11 +33,13 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def parse_allkeys(
-    path: pathlib.Path,
-) -> tuple[list[tuple[int, list[int]]], list[tuple[tuple[int, ...], list[int]]]]:
+def parse_allkeys(path: pathlib.Path) -> list[tuple[int, list[int]]]:
+    """Return primary weights of BMP code points.
+
+    MySQL 8.4 `utf8mb4_unicode_ci` applies no contractions and weighs
+    supplementary characters as U+FFFD, so other entries are skipped.
+    """
     singletons: list[tuple[int, list[int]]] = []
-    sequences: list[tuple[tuple[int, ...], list[int]]] = []
 
     for line in path.read_text(encoding="utf-8").splitlines():
         body = line.split("#", 1)[0].strip()
@@ -41,32 +47,27 @@ def parse_allkeys(
             continue
 
         codepoints_part, elements_part = body.split(";", 1)
-        codepoints = tuple(int(item, 16) for item in codepoints_part.split())
+        codepoints = codepoints_part.split()
+        if len(codepoints) != 1:
+            continue
+        codepoint = int(codepoints[0], 16)
+        if codepoint > 0xFFFF:
+            continue
+
         primary_weights = [
             int(match.group(1), 16)
             for match in COLLATION_ELEMENT_RE.finditer(elements_part)
             if int(match.group(1), 16) != 0
         ]
-
-        if (
-            len(codepoints) == 1
-            and codepoints[0] <= 0xFFFF
-            and len(primary_weights) <= 8
-        ):
-            singletons.append((codepoints[0], primary_weights))
-        else:
-            sequences.append((codepoints, primary_weights))
+        if len(primary_weights) > MAX_PRIMARY_WEIGHTS:
+            continue
+        singletons.append((codepoint, primary_weights))
 
     singletons.sort(key=lambda item: item[0])
-    sequences.sort(key=lambda item: (-len(item[0]), item[0]))
-    return singletons, sequences
+    return singletons
 
 
-def write_rust(
-    path: pathlib.Path,
-    singletons: list[tuple[int, list[int]]],
-    sequences: list[tuple[tuple[int, ...], list[int]]],
-) -> None:
+def write_rust(path: pathlib.Path, singletons: list[tuple[int, list[int]]]) -> None:
     keys = [codepoint for codepoint, _ in singletons]
     offsets = [0]
     weights: list[int] = []
@@ -93,15 +94,6 @@ def write_rust(
         write_array(out, "OFFSETS", "u16", [str(offset) for offset in offsets])
         out.write("\n")
         write_array(out, "WEIGHTS", "u16", [f"0x{weight:04X}" for weight in weights])
-        out.write("\n")
-
-        out.write("#[allow(dead_code)]\n")
-        out.write("pub(crate) static SEQUENCES: &[(&[u32], &[u16])] = &[\n")
-        for codepoints, sequence_weights in sequences:
-            out.write(
-                f"    ({rust_u32_slice(codepoints)}, {rust_u16_slice(sequence_weights)}),\n"
-            )
-        out.write("];\n")
     subprocess.run(["rustfmt", "--edition", "2024", str(path)], check=True)
 
 
@@ -109,16 +101,6 @@ def write_array(out: TextIO, name: str, element_type: str, items: list[str]) -> 
     out.write(f"static {name}: [{element_type}; {len(items)}] = [\n")
     out.writelines(f"    {item},\n" for item in items)
     out.write("];\n")
-
-
-def rust_u16_slice(values: list[int]) -> str:
-    if not values:
-        return "&[]"
-    return "&[" + ", ".join(f"0x{value:04X}" for value in values) + "]"
-
-
-def rust_u32_slice(values: tuple[int, ...]) -> str:
-    return "&[" + ", ".join(f"0x{value:06X}" for value in values) + "]"
 
 
 if __name__ == "__main__":
