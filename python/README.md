@@ -12,9 +12,7 @@ for the `abi3t` stable ABI, so one wheel per platform serves all of them.
 
 ```python
 import functools
-from mysql_collations import Collation
-
-ci = Collation("utf8mb4_unicode_ci")
+from mysql_collations import Utf8mb4UnicodeCi as ci
 
 ci.eq("Straße", "STRASSE")  # True
 ci.compare("a", "B")  # -1
@@ -28,15 +26,17 @@ for name in names:
     groups.setdefault(ci.sort_key(name), []).append(name)
 ```
 
-`Collation` accepts `utf8mb4_bin`, `utf8mb4_general_ci`, `utf8mb4_unicode_ci`
-and `utf8mb4_0900_ai_ci`, and raises `ValueError` for other names. Collation
-objects are immutable, hashable and picklable, and can be shared between
-threads.
+The module exports one class per collation, named as in the Rust crate:
+`Utf8mb4Bin`, `Utf8mb4GeneralCi`, `Utf8mb4UnicodeCi` and `Utf8mb4_0900AiCi`.
+They are not instantiated: every method is a static method, and `NAME` holds the
+MySQL collation name. The `Collation` protocol in the type stubs describes any
+of these classes: annotate a parameter as `c: Collation` (not `type[Collation]`)
+and import it under `if TYPE_CHECKING:`, since it does not exist at runtime.
 
 ## Ordering and keys
 
 - `compare(left, right)` returns -1, 0 or 1 in MySQL order. Sort with
-  `functools.cmp_to_key(collation.compare)`.
+  `functools.cmp_to_key(Utf8mb4UnicodeCi.compare)`.
 - `sort_key(s)` returns bytes that are equal for two strings exactly when they
   compare equal, so it works as a dict key or for deduplication. It follows the
   collation order only for the NO PAD collation `utf8mb4_0900_ai_ci`. PAD SPACE

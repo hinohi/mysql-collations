@@ -1,6 +1,5 @@
 """Check the Python-facing behavior of the bindings."""
 
-import copy
 import functools
 import pickle
 import sys
@@ -9,94 +8,90 @@ from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
-from mysql_collations import Collation
+import mysql_collations
+from mysql_collations import (
+    Utf8mb4_0900AiCi,
+    Utf8mb4Bin,
+    Utf8mb4GeneralCi,
+    Utf8mb4UnicodeCi,
+)
 
-NAMES = [
-    "utf8mb4_bin",
-    "utf8mb4_general_ci",
-    "utf8mb4_unicode_ci",
-    "utf8mb4_0900_ai_ci",
+CLASSES = [
+    (Utf8mb4Bin, "utf8mb4_bin"),
+    (Utf8mb4GeneralCi, "utf8mb4_general_ci"),
+    (Utf8mb4UnicodeCi, "utf8mb4_unicode_ci"),
+    (Utf8mb4_0900AiCi, "utf8mb4_0900_ai_ci"),
 ]
 
 
-def test_rejects_unknown_collation() -> None:
-    with pytest.raises(ValueError, match="unsupported collation: latin1_swedish_ci"):
-        Collation("latin1_swedish_ci")
+@pytest.mark.parametrize(("cls", "name"), CLASSES)
+def test_name(cls: type, name: str) -> None:
+    assert cls.NAME == name
+    assert getattr(mysql_collations, cls.__name__) is cls
 
 
-@pytest.mark.parametrize("name", NAMES)
-def test_name_and_repr(name: str) -> None:
-    collation = Collation(name)
-    assert collation.name == name
-    assert repr(collation) == f"Collation('{name}')"
+@pytest.mark.parametrize(("cls", "name"), CLASSES)
+def test_cannot_instantiate(cls: type, name: str) -> None:
+    with pytest.raises(TypeError):
+        cls()
 
 
-def test_equality_and_hash_follow_the_name() -> None:
-    assert Collation("utf8mb4_bin") == Collation("utf8mb4_bin")
-    assert Collation("utf8mb4_bin") != Collation("utf8mb4_general_ci")
-    assert len({Collation(name) for name in NAMES + NAMES}) == len(NAMES)
+@pytest.mark.parametrize(("cls", "name"), CLASSES)
+def test_pickles_by_reference(cls: type, name: str) -> None:
+    assert pickle.loads(pickle.dumps(cls)) is cls
 
 
-@pytest.mark.parametrize("name", NAMES)
-def test_pickle_and_copy(name: str) -> None:
-    collation = Collation(name)
-    assert pickle.loads(pickle.dumps(collation)) == collation
-    assert copy.deepcopy(collation) == collation
-
-
-def test_is_immutable() -> None:
-    collation = Collation("utf8mb4_bin")
-    with pytest.raises(AttributeError):
-        collation.name = "utf8mb4_general_ci"  # type: ignore[misc]
+def test_name_is_immutable() -> None:
+    with pytest.raises(TypeError):
+        Utf8mb4Bin.NAME = "utf8mb4_general_ci"  # type: ignore[misc]
 
 
 def test_rejects_non_str() -> None:
-    collation = Collation("utf8mb4_bin")
     with pytest.raises(TypeError):
-        collation.sort_key(b"a")  # type: ignore[arg-type]
+        Utf8mb4Bin.sort_key(b"a")  # type: ignore[arg-type]
     with pytest.raises(TypeError):
-        collation.compare("a", None)  # type: ignore[arg-type]
+        Utf8mb4Bin.compare("a", None)  # type: ignore[arg-type]
 
 
 def test_rejects_lone_surrogates() -> None:
     with pytest.raises(UnicodeEncodeError):
-        Collation("utf8mb4_bin").weight_string("\ud800")
+        Utf8mb4Bin.weight_string("\ud800")
 
 
 def test_pad_space_ordering_needs_compare() -> None:
-    collation = Collation("utf8mb4_unicode_ci")
-    by_compare = sorted(["a ", "a", "a\t"], key=functools.cmp_to_key(collation.compare))
+    ci = Utf8mb4UnicodeCi
+    by_compare = sorted(["a ", "a", "a\t"], key=functools.cmp_to_key(ci.compare))
     assert by_compare == ["a\t", "a ", "a"]
-    assert collation.sort_key("a") == collation.sort_key("a ")
-    assert collation.sort_key("a") < collation.sort_key("a\t")
+    assert ci.sort_key("a") == ci.sort_key("a ")
+    assert ci.sort_key("a") < ci.sort_key("a\t")
 
 
 def test_no_pad_ordering_follows_sort_key() -> None:
-    collation = Collation("utf8mb4_0900_ai_ci")
+    ci = Utf8mb4_0900AiCi
     words = ["a\t", "a ", "a", "B", "á"]
-    assert sorted(words, key=collation.sort_key) == sorted(
-        words, key=functools.cmp_to_key(collation.compare)
+    assert sorted(words, key=ci.sort_key) == sorted(
+        words, key=functools.cmp_to_key(ci.compare)
     )
 
 
 def test_does_not_cache_utf8_in_str_objects() -> None:
-    collation = Collation("utf8mb4_0900_ai_ci")
-    text = "".join(["東京都千代田区", str(id(collation))])
+    ci = Utf8mb4_0900AiCi
+    text = "".join(["東京都千代田区", str(id(ci))])
     size = sys.getsizeof(text)
-    collation.sort_key(text)
-    collation.weight_string(text)
-    collation.compare(text, text)
-    collation.eq(text, text)
+    ci.sort_key(text)
+    ci.weight_string(text)
+    ci.compare(text, text)
+    ci.eq(text, text)
     assert sys.getsizeof(text) == size
 
 
 def test_concurrent_calls_match_sequential_results() -> None:
-    collation = Collation("utf8mb4_unicode_ci")
+    ci = Utf8mb4UnicodeCi
     prefixes = ("Straße ", "ｱｲｳ ", "🍣")
     words = [f"{prefix}{i}" for i in range(2000) for prefix in prefixes]
-    expected = [collation.sort_key(word) for word in words]
+    expected = [ci.sort_key(word) for word in words]
     with ThreadPoolExecutor(max_workers=8) as pool:
-        assert list(pool.map(collation.sort_key, words)) == expected
+        assert list(pool.map(ci.sort_key, words)) == expected
 
 
 @pytest.mark.skipif(
