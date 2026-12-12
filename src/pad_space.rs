@@ -25,11 +25,14 @@ pub(crate) fn compare<W: Ord + Copy>(
 }
 
 /// Removes trailing encoded `space` weights from a key made of weights that
-/// are each `space.len()` bytes long.
+/// are each `space.len()` bytes long, leaving no spare capacity.
 pub(crate) fn trim_trailing(mut key: Vec<u8>, space: &[u8]) -> Vec<u8> {
-    while key.ends_with(space) {
-        key.truncate(key.len() - space.len());
+    let mut len = key.len();
+    while key[..len].ends_with(space) {
+        len -= space.len();
     }
+    key.truncate(len);
+    key.shrink_to_fit();
     key
 }
 

@@ -3,6 +3,7 @@
 use core::cmp::Ordering;
 
 use crate::generated::uca400;
+use crate::uca::ComputedWeights;
 use crate::{Collation, encode_weights, pad_space};
 
 /// MySQL `utf8mb4_unicode_ci`.
@@ -31,26 +32,15 @@ impl Collation for Utf8mb4UnicodeCi {
 }
 
 const SPACE_PRIMARY_WEIGHT: u16 = 0x0209;
-const UNKNOWN_PRIMARY_WEIGHT: u16 = 0xFFFD;
 
+/// Yields the table weights of each character, or the implicit weights of a
+/// BMP character without any. The table weighs every supplementary character
+/// as U+FFFD.
 fn weights(s: &str) -> impl Iterator<Item = u16> {
-    s.chars().flat_map(char_weights)
+    uca400::TABLE.weights(s, implicit_weights)
 }
 
-/// Returns the table weights of a BMP character, the implicit weights of an
-/// unlisted one, or the unknown weight of a supplementary character.
-fn char_weights(ch: char) -> impl Iterator<Item = u16> {
-    let (table, implicit) = match u16::try_from(ch as u32) {
-        Ok(codepoint) => match uca400::SINGLETONS.get(codepoint) {
-            Some(table) => (table, None),
-            None => (&[][..], Some(implicit_weights(codepoint))),
-        },
-        Err(_) => (&[UNKNOWN_PRIMARY_WEIGHT][..], None),
-    };
-    table.iter().copied().chain(implicit.into_iter().flatten())
-}
-
-fn implicit_weights(codepoint: u16) -> [u16; 2] {
+fn implicit_weights(codepoint: u32) -> ComputedWeights {
     let lead_base = if (0x3400..=0x4DB5).contains(&codepoint) {
         0xFB80
     } else if (0x4E00..=0x9FA5).contains(&codepoint) {
@@ -58,7 +48,11 @@ fn implicit_weights(codepoint: u16) -> [u16; 2] {
     } else {
         0xFBC0
     };
-    [lead_base + (codepoint >> 15), codepoint | 0x8000]
+    [
+        lead_base + (codepoint >> 15) as u16,
+        codepoint as u16 | 0x8000,
+        0,
+    ]
 }
 
 #[cfg(test)]

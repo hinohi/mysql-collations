@@ -1,9 +1,5 @@
 # Tools
 
-This directory is reserved for generated-data and MySQL fixture tooling.
-
-Planned tools:
-
-- UCA 4.0.0 `allkeys` parser and Rust table generator.
-- MySQL fixture generator for equality, ordering, and `WEIGHT_STRING()`.
-- Cross-version comparison helpers for MySQL 5.7 and 8.0.
+- `tables/`: generates the Rust weight tables in `src/generated` from Unicode
+  data files.
+- `mysql-fixtures/`: generates behavior fixtures from a running MySQL server.

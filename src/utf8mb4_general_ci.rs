@@ -22,7 +22,7 @@ impl Collation for Utf8mb4GeneralCi {
     }
 
     fn weight_string(s: &str) -> Vec<u8> {
-        encode_weights(weights(s), s.len() * 2)
+        encode_weights(weights(s), s.chars().count() * 2)
     }
 
     fn compare(left: &str, right: &str) -> Ordering {
@@ -38,12 +38,11 @@ fn weights(s: &str) -> impl Iterator<Item = u16> {
 }
 
 fn weight(ch: char) -> u16 {
-    let Ok(codepoint) = u16::try_from(ch as u32) else {
-        return SUPPLEMENTARY_WEIGHT;
-    };
-    match general_ci::WEIGHTS.binary_search_by_key(&codepoint, |(candidate, _)| *candidate) {
-        Ok(index) => general_ci::WEIGHTS[index].1,
-        Err(_) => codepoint,
+    match u16::try_from(ch as u32) {
+        Ok(codepoint) => {
+            codepoint.wrapping_add(general_ci::WEIGHT_DELTAS.get(u32::from(codepoint)))
+        }
+        Err(_) => SUPPLEMENTARY_WEIGHT,
     }
 }
 

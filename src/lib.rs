@@ -15,6 +15,8 @@ use core::cmp::Ordering;
 
 mod generated;
 mod pad_space;
+mod trie;
+mod uca;
 mod utf8mb4_0900_ai_ci;
 mod utf8mb4_bin;
 mod utf8mb4_general_ci;
@@ -55,13 +57,14 @@ pub trait Collation {
     }
 }
 
-/// Encodes 16-bit weights as big-endian bytes into a key with the given
-/// initial capacity in bytes.
+/// Encodes 16-bit weights as big-endian bytes into a key that starts with the
+/// given capacity in bytes and ends up holding no spare capacity.
 fn encode_weights(weights: impl Iterator<Item = u16>, capacity: usize) -> Vec<u8> {
     let mut key = Vec::with_capacity(capacity);
-    // `for_each` lets nested `flat_map` iterators fold internally, which is
-    // much faster than pulling them one weight at a time through `collect`.
+    // `for_each` lets the weight iterators fold internally, which is faster
+    // than pulling them one weight at a time through `collect`.
     weights.for_each(|weight| key.extend_from_slice(&weight.to_be_bytes()));
+    key.shrink_to_fit();
     key
 }
 

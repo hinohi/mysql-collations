@@ -19,7 +19,7 @@ impl Collation for Utf8mb4Bin {
     }
 
     fn weight_string(s: &str) -> Vec<u8> {
-        let mut key = Vec::with_capacity(s.len() * 3);
+        let mut key = Vec::with_capacity(s.chars().count() * 3);
         for ch in s.chars() {
             key.extend_from_slice(&u32::from(ch).to_be_bytes()[1..]);
         }

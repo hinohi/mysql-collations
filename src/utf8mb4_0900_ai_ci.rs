@@ -3,6 +3,7 @@
 use core::cmp::Ordering;
 
 use crate::generated::uca900;
+use crate::uca::ComputedWeights;
 use crate::{Collation, encode_weights};
 
 /// MySQL `utf8mb4_0900_ai_ci`.
@@ -54,35 +55,18 @@ const HAN_EXTENSIONS: &[(u32, u32)] = &[
 ];
 
 fn weights(s: &str) -> impl Iterator<Item = u16> {
-    s.chars().flat_map(decompose).flat_map(codepoint_weights)
+    uca900::TABLE.weights(s, computed_weights)
 }
 
-/// Returns the conjoining jamo of a Hangul syllable, or the code point itself.
-fn decompose(ch: char) -> impl Iterator<Item = u32> {
-    let codepoint = ch as u32;
-    if !(HANGUL_SYLLABLE_FIRST..=HANGUL_SYLLABLE_LAST).contains(&codepoint) {
-        return [codepoint, 0, 0].into_iter().take(1);
+/// Returns the weights of a code point without table weights: those of the
+/// conjoining jamo of a Hangul syllable, or implicit weights.
+fn computed_weights(codepoint: u32) -> ComputedWeights {
+    if (HANGUL_SYLLABLE_FIRST..=HANGUL_SYLLABLE_LAST).contains(&codepoint) {
+        return hangul_weights(codepoint - HANGUL_SYLLABLE_FIRST);
     }
-
-    let index = codepoint - HANGUL_SYLLABLE_FIRST;
-    let l = HANGUL_L_BASE + index / (HANGUL_V_COUNT * HANGUL_T_COUNT);
-    let v = HANGUL_V_BASE + (index % (HANGUL_V_COUNT * HANGUL_T_COUNT)) / HANGUL_T_COUNT;
-    let t = HANGUL_T_BASE + index % HANGUL_T_COUNT;
-    let len = if t == HANGUL_T_BASE { 2 } else { 3 };
-    [l, v, t].into_iter().take(len)
-}
-
-fn codepoint_weights(codepoint: u32) -> impl Iterator<Item = u16> {
-    let (table, implicit) = match uca900::SINGLETONS.get(codepoint) {
-        Some(table) => (table, None),
-        None => (&[][..], Some(implicit_weights(codepoint))),
-    };
-    table.iter().copied().chain(implicit.into_iter().flatten())
-}
-
-fn implicit_weights(codepoint: u32) -> [u16; 2] {
     if (TANGUT_FIRST..=TANGUT_LAST).contains(&codepoint) {
-        return [0xFB00, ((codepoint - TANGUT_FIRST) | 0x8000) as u16];
+        let trail = ((codepoint - TANGUT_FIRST) | 0x8000) as u16;
+        return [0xFB00, trail, 0];
     }
 
     let base = if is_core_han(codepoint) {
@@ -95,10 +79,27 @@ fn implicit_weights(codepoint: u32) -> [u16; 2] {
     } else {
         0xFBC0
     };
-
     [
         base + (codepoint >> 15) as u16,
         ((codepoint & 0x7FFF) | 0x8000) as u16,
+        0,
+    ]
+}
+
+/// Returns the weights of the conjoining jamo that a Hangul syllable
+/// decomposes into. Each of those jamo has a single weight.
+fn hangul_weights(syllable_index: u32) -> ComputedWeights {
+    let l = syllable_index / (HANGUL_V_COUNT * HANGUL_T_COUNT);
+    let v = (syllable_index % (HANGUL_V_COUNT * HANGUL_T_COUNT)) / HANGUL_T_COUNT;
+    let t = syllable_index % HANGUL_T_COUNT;
+    let trail = match t {
+        0 => 0,
+        t => uca900::TABLE.single_weight(HANGUL_T_BASE + t),
+    };
+    [
+        uca900::TABLE.single_weight(HANGUL_L_BASE + l),
+        uca900::TABLE.single_weight(HANGUL_V_BASE + v),
+        trail,
     ]
 }
 
@@ -130,6 +131,23 @@ mod tests {
     fn decomposes_hangul_syllables() {
         assert_eq!(C::sort_key("가"), C::sort_key("\u{1100}\u{1161}"));
         assert_eq!(C::sort_key("각"), C::sort_key("\u{1100}\u{1161}\u{11A8}"));
+    }
+
+    #[test]
+    fn weighs_every_hangul_syllable_as_its_jamo() {
+        for index in 0..=0xD7AF - 0xAC00 {
+            let syllable = char::from_u32(0xAC00 + index).unwrap();
+            let mut jamo = String::new();
+            jamo.push(char::from_u32(0x1100 + index / (21 * 28)).unwrap());
+            jamo.push(char::from_u32(0x1161 + index % (21 * 28) / 28).unwrap());
+            if index % 28 != 0 {
+                jamo.push(char::from_u32(0x11A7 + index % 28).unwrap());
+            }
+            assert_eq!(
+                C::weight_string(&syllable.to_string()),
+                C::weight_string(&jamo)
+            );
+        }
     }
 
     #[test]
