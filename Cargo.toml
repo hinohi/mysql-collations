@@ -7,7 +7,8 @@ repository = "https://github.com/hinohi/mysql-collations"
 readme = "README.md"
 keywords = ["mysql", "collation", "unicode", "sort", "uca"]
 categories = ["text-processing", "database"]
-include = ["/src", "/README.md"]
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+include = ["/src", "/benches", "/README.md", "/LICENSE-*"]
 
 [dependencies]
 

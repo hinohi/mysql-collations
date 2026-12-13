@@ -7,6 +7,8 @@ name = "mysql-collations"
 description = "MySQL utf8mb4 collations implemented in Rust"
 readme = "README.md"
 requires-python = ">=3.10"
+license = "(MIT OR Apache-2.0) AND Unicode-3.0"
+license-files = ["LICENSE-*"]
 dynamic = ["version"]
 classifiers = [
     "Programming Language :: Python :: 3",
