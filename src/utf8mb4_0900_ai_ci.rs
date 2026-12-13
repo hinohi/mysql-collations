@@ -11,6 +11,15 @@ use crate::{Collation, encode_weights};
 /// Uses UCA 9.0.0 DUCET primary weights per code point without DUCET
 /// contractions. It is a NO PAD collation, so trailing spaces are significant
 /// and the sort key equals the `WEIGHT_STRING()` bytes.
+///
+/// ```
+/// use mysql_collations::{Collation, Utf8mb4_0900AiCi};
+///
+/// assert!(Utf8mb4_0900AiCi::eq("ß", "ss"));
+/// assert!(!Utf8mb4_0900AiCi::eq("🍣", "🍺"));
+/// assert!(!Utf8mb4_0900AiCi::eq("abc", "abc "));
+/// assert_eq!(Utf8mb4_0900AiCi::sort_key("a"), Utf8mb4_0900AiCi::weight_string("a"));
+/// ```
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4_0900AiCi;
 

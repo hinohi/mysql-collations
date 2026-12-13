@@ -12,6 +12,15 @@ use crate::{Collation, encode_weights, pad_space};
 /// weights for accent-insensitive and case-insensitive comparison. It is a PAD
 /// SPACE collation, so trailing characters with the space primary weight do
 /// not affect equality or ordering.
+///
+/// ```
+/// use mysql_collations::{Collation, Utf8mb4UnicodeCi};
+///
+/// assert!(Utf8mb4UnicodeCi::eq("ß", "ss"));
+/// assert!(Utf8mb4UnicodeCi::eq("あ", "ｱ"));
+/// assert!(Utf8mb4UnicodeCi::eq("abc", "abc "));
+/// assert!(Utf8mb4UnicodeCi::eq("🍣", "🍺"));
+/// ```
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4UnicodeCi;
 

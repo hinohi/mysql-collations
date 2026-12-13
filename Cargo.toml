@@ -2,6 +2,12 @@
 name = "mysql-collations"
 version = "0.1.0"
 edition = "2024"
+description = "MySQL utf8mb4 collations (utf8mb4_bin, utf8mb4_general_ci, utf8mb4_unicode_ci, utf8mb4_0900_ai_ci) for Rust strings"
+repository = "https://github.com/hinohi/mysql-collations"
+readme = "README.md"
+keywords = ["mysql", "collation", "unicode", "sort", "uca"]
+categories = ["text-processing", "database"]
+include = ["/src", "/README.md"]
 
 [dependencies]
 

@@ -11,6 +11,15 @@ use crate::{Collation, encode_weights, pad_space};
 /// letter for BMP characters, and U+FFFD for supplementary characters. It is a
 /// PAD SPACE collation, so trailing U+0020 spaces do not affect equality or
 /// ordering.
+///
+/// ```
+/// use mysql_collations::{Collation, Utf8mb4GeneralCi};
+///
+/// assert!(Utf8mb4GeneralCi::eq("Ä", "a"));
+/// assert!(Utf8mb4GeneralCi::eq("ß", "s"));
+/// assert!(!Utf8mb4GeneralCi::eq("ß", "ss"));
+/// assert!(Utf8mb4GeneralCi::eq("🍣", "🍺"));
+/// ```
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4GeneralCi;
 

@@ -8,6 +8,14 @@ use crate::{Collation, pad_space};
 ///
 /// Orders by Unicode scalar value. It is a PAD SPACE collation, so trailing
 /// U+0020 spaces do not affect equality or ordering.
+///
+/// ```
+/// use core::cmp::Ordering;
+/// use mysql_collations::{Collation, Utf8mb4Bin};
+///
+/// assert_eq!(Utf8mb4Bin::compare("A", "a"), Ordering::Less);
+/// assert!(Utf8mb4Bin::eq("abc", "abc  "));
+/// ```
 #[derive(Debug, Clone, Copy, Default)]
 pub struct Utf8mb4Bin;
 
