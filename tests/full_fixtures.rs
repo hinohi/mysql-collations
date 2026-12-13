@@ -3,13 +3,10 @@ use mysql_collations::{
 };
 use serde::Deserialize;
 
-const MYSQL_VERSION: &str = "8.4";
-
 #[derive(Debug, Deserialize)]
 struct WeightFixture {
     case: String,
     collation: String,
-    mysql_version: String,
     text: String,
     utf8_hex: String,
     weight_hex: String,
@@ -51,7 +48,6 @@ fn assert_weight_fixture_file<C: Collation>() {
 
         let fixture: WeightFixture =
             serde_json::from_str(line).expect("fixture line should be valid JSON");
-        assert_eq!(fixture.mysql_version, MYSQL_VERSION);
         assert_eq!(fixture.collation, C::NAME);
         assert_eq!(
             fixture.text.as_bytes(),

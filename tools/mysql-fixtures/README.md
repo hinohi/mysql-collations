@@ -1,6 +1,8 @@
 # MySQL Fixtures
 
-This tool records MySQL 8.4 collation behavior into JSONL fixtures.
+This tool records MySQL collation behavior into JSONL fixtures. The compose
+file defines one service per tested version: `mysql57` (port 3357), `mysql80`
+(3380), `mysql84` (3384) and `mysql9` (3390, the latest 9.x release).
 
 MySQL is only needed when regenerating fixtures. The regular Rust test suite
 should read the generated fixture files and should not start MySQL.
@@ -8,7 +10,7 @@ should read the generated fixture files and should not start MySQL.
 ## Start MySQL
 
 ```sh
-docker compose -f tools/mysql-fixtures/docker-compose.yml up -d mysql84
+docker compose -f tools/mysql-fixtures/docker-compose.yml up -d
 ```
 
 ## Generate fixtures
@@ -29,6 +31,10 @@ by adding:
 ```sh
   --mysql-command 'docker compose -f tools/mysql-fixtures/docker-compose.yml exec -T mysql84 mysql -uroot -ppassword --protocol=tcp --default-character-set=utf8mb4 --batch --raw --skip-column-names'
 ```
+
+Repeat for each version with its service, port and output directory
+(`fixtures/mysql/<version>`). MySQL 5.7 has no `utf8mb4_0900_ai_ci`; pass
+`--collation` for the other three.
 
 The generator writes separate `*.weights.jsonl` and `*.pairs.jsonl` files for
 each requested collation (all supported collations by default).
@@ -55,7 +61,7 @@ python3 tools/mysql-fixtures/generate.py \
 ```
 
 Full sweeps are not checked in because each weights file is roughly 176 MB.
-Run the ignored Rust tests against them:
+Run the ignored Rust tests against each version's sweep:
 
 ```sh
 MYSQL_COLLATIONS_FULL_FIXTURE_ROOT=/tmp/mysql-collations-full \

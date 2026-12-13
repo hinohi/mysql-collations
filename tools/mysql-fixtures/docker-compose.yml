@@ -1,11 +1,30 @@
+x-mysql: &mysql
+  environment:
+    MYSQL_ROOT_PASSWORD: password
+    MYSQL_DATABASE: mysql_collations_fixture
+  command:
+    - --character-set-server=utf8mb4
+    - --collation-server=utf8mb4_bin
+
 services:
+  mysql57:
+    <<: *mysql
+    image: mysql:5.7
+    platform: linux/amd64
+    ports:
+      - "3357:3306"
+  mysql80:
+    <<: *mysql
+    image: mysql:8.0
+    ports:
+      - "3380:3306"
   mysql84:
+    <<: *mysql
     image: mysql:8.4
-    environment:
-      MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: mysql_collations_fixture
-    command:
-      - --character-set-server=utf8mb4
-      - --collation-server=utf8mb4_bin
     ports:
       - "3384:3306"
+  mysql9:
+    <<: *mysql
+    image: mysql:9
+    ports:
+      - "3390:3306"

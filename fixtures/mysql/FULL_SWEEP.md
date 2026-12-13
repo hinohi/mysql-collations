@@ -5,17 +5,18 @@ files are large.
 
 Last local audit:
 
-- Date: 2026-12-01
-- MySQL version: 8.4.13
+- Date: 2026-12-13
+- MySQL versions: 5.7.44, 8.0.46, 8.4.13, 9.7.4
 - Collations: `utf8mb4_bin`, `utf8mb4_general_ci`, `utf8mb4_unicode_ci`,
-  `utf8mb4_0900_ai_ci`
+  `utf8mb4_0900_ai_ci` (absent in 5.7)
 - Case set: `full-chars`
 - Rows per weights file: about 1.11 million
 - Approximate size per weights file: 176 MB
 
 Results:
 
-- Ignored Rust full-fixture tests passed for all four collations.
+- Ignored Rust full-fixture tests passed for every collation on every version.
+  All versions produce identical weights.
 
 Notable observations:
 

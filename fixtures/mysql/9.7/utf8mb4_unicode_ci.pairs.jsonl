@@ -1,0 +1,184 @@
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "empty", "mysql_version": "9.7", "note": "PAD SPACE empty vs space", "right": "space"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-a", "mysql_version": "9.7", "note": "PAD SPACE trailing space", "right": "latin-a-space"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "latin-a", "mysql_version": "9.7", "note": "tab differs", "right": "latin-a-tab"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-a", "mysql_version": "9.7", "note": "NBSP trailing behavior", "right": "latin-a-nbsp"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-a", "mysql_version": "9.7", "note": "case sensitivity", "right": "latin-cap-a"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-sharp-s", "mysql_version": "9.7", "note": "sharp s expansion", "right": "latin-ss"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-a-diaeresis", "mysql_version": "9.7", "note": "normalization-like behavior", "right": "latin-a-combining-diaeresis"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "latin-ae-ligature", "mysql_version": "9.7", "note": "ligature expansion", "right": "latin-ae"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "sushi", "mysql_version": "9.7", "note": "undefined emoji weight behavior", "right": "beer"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "hiragana-a", "mysql_version": "9.7", "note": "kana behavior", "right": "katakana-a"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "katakana-a", "mysql_version": "9.7", "note": "width behavior", "right": "halfwidth-katakana-a"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "cjk-ext-a-last", "mysql_version": "9.7", "note": "CJK Extension A boundary", "right": "cjk-ext-a-after"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "cjk-unified-last", "mysql_version": "9.7", "note": "CJK Unified boundary", "right": "cjk-unified-after"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "cjk-ext-b-first", "mysql_version": "9.7", "note": "CJK Extension B range", "right": "cjk-ext-b-last"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "private-use-bmp-first", "mysql_version": "9.7", "note": "BMP private use range", "right": "private-use-bmp-last"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "sushi", "mysql_version": "9.7", "note": "undefined emoji vs private use", "right": "private-use-bmp-first"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "latin-sharp-s", "mysql_version": "9.7", "note": "sharp s vs s", "right": "latin-s"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "latin-dotless-i", "mysql_version": "9.7", "note": "dotless i vs i", "right": "latin-i"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-cap-i-dot", "mysql_version": "9.7", "note": "dotted capital I vs i", "right": "latin-i"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-cap-a-ring", "mysql_version": "9.7", "note": "A ring vs angstrom sign", "right": "angstrom-sign"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "fullwidth-cap-a", "mysql_version": "9.7", "note": "fullwidth vs ASCII", "right": "latin-a"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-cap-d-small-z-caron", "mysql_version": "9.7", "note": "titlecase vs lowercase digraph", "right": "latin-dz-caron"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "greek-final-sigma", "mysql_version": "9.7", "note": "final sigma vs sigma", "right": "greek-sigma"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "hangul-ga", "mysql_version": "9.7", "note": "hangul syllable vs jamo", "right": "hangul-ga-jamo"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "hangul-gak", "mysql_version": "9.7", "note": "hangul syllable with final vs jamo", "right": "hangul-gak-jamo"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "hangul-ga", "mysql_version": "9.7", "note": "hangul ordering", "right": "hangul-gak"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "katakana-ga", "mysql_version": "9.7", "note": "voiced kana width", "right": "halfwidth-katakana-ga"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "katakana-ga", "mysql_version": "9.7", "note": "voiced kana vs unvoiced", "right": "katakana-a"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "katakana-long-vowel", "mysql_version": "9.7", "note": "prolonged sound mark", "right": "katakana-aa"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "cjk-water", "mysql_version": "9.7", "note": "PAD SPACE vs NO PAD with CJK", "right": "cjk-water-space"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "cjk-ext-b-first", "mysql_version": "9.7", "note": "CJK Extension B ordering", "right": "cjk-ext-b-water"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "sushi", "mysql_version": "9.7", "note": "emoji vs tangut", "right": "tangut"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "empty", "mysql_version": "9.7", "note": "empty vs spaces", "right": "two-spaces"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-ff-ligature", "mysql_version": "9.7", "note": "ff ligature expansion", "right": "latin-ff"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-fi-ligature", "mysql_version": "9.7", "note": "fi ligature expansion", "right": "latin-fi"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-fl-ligature", "mysql_version": "9.7", "note": "fl ligature expansion", "right": "latin-fl"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-ij-ligature", "mysql_version": "9.7", "note": "ij ligature expansion", "right": "latin-ij"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-oe-ligature", "mysql_version": "9.7", "note": "oe ligature expansion", "right": "latin-oe"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "latin-dz-caron", "mysql_version": "9.7", "note": "dz caron expansion", "right": "latin-dz"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000430-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004d0"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000410-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004d0"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000430-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004d2"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000410-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004d2"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0004d9-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004da"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0004d8-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004da"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000433-000301", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000403"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000413-000301", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000403"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000435-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004d6"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000415-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004d6"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000436-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004dc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000416-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004dc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000437-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004de"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000417-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004de"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000438-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004e4"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000418-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004e4"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000456-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000407"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000406-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000407"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000438-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000419"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000418-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000419"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00043e-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004e6"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00041e-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004e6"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0004e9-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004ea"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0004e8-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004ea"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00043a-000301", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00040c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00041a-000301", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00040c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000443-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00040e"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000423-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00040e"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000443-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f0"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000423-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f0"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000443-00030b", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f2"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000423-00030b", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f2"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000447-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f4"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000427-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f4"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00044b-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f8"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00042b-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004f8"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00044d-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004ec"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00042d-000308", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0004ec"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000475-00030f", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000476"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000474-00030f", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000476"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000627-000653", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe81"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000627-000654", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe83"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000648-000654", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe85"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000627-000655", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe87"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00064a-000654", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe89"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0009c7-0009be", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0009cb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0009c7-0009d7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0009cc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b47-000b56", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b48"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b47-000b3e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b4b"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b47-000b57", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b4c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b92-000bd7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b94"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000bc6-000bbe", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000bca"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000bc7-000bbe", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000bcb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000bc6-000bd7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000bcc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000c46-000c56", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000c48"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cbf-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cc0"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cc7"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cd6", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cc8"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cc2", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cca"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cc2-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ccb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000d46-000d3e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000d4a"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000d47-000d3e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000d4b"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000d46-000d57", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000d4c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000dca", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000dda"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000dcf", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ddc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000dcf-000dca", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ddd"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000ddf", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000dde"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000e4d-000e32", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000e33"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000ecd-000eb2", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000eb3"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000f71-000f72", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f73"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000f71-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f81"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000f71-000f74", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f75"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb2-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f76"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb2-000f71-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f77"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb3-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f78"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb3-000f71-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f79"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001025-00102e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001026"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "uca-seq-00006c-0000b7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00013f"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "uca-seq-00006c-000387", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00013f"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "uca-seq-00004c-0000b7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00013f"}
+{"cmp": 0, "collation": "utf8mb4_unicode_ci", "eq": true, "left": "uca-seq-00004c-000387", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00013f"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000438-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000419"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000418-000306", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000419"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000627-000653", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe81"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000627-000654", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe83"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000648-000654", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe85"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000627-000655", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe87"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-00064a-000654", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-00fe89"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0009c7-0009be", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0009cb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0009c7-0009d7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0009cc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b47-000b56", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b48"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b47-000b3e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b4b"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b47-000b57", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b4c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000b92-000bd7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000b94"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000bc6-000bbe", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000bca"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000bc7-000bbe", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000bcb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000bc6-000bd7", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000bcc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000c46-000c56", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000c48"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cbf-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cc0"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cc7"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cd6", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cc8"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cc2", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000cca"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cc6-000cc2-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ccb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000cca-000cd5", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ccb"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000d46-000d3e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000d4a"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000d47-000d3e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000d4b"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000d46-000d57", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000d4c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000dca", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000dda"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000dcf", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ddc"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000dcf-000dca", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ddd"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000ddc-000dca", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000ddd"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000dd9-000ddf", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000dde"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-011347-01133e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-01134b"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-011347-011357", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-01134c"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0114b9-0114ba", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0114bb"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0114b9-0114b0", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0114bc"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0114b9-0114bd", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0114be"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0115b8-0115af", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0115ba"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0115b9-0115af", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0115bb"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000e4d-000e32", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000e33"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000ecd-000eb2", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000eb3"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000f71-000f72", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f73"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000f71-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f81"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000f71-000f74", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f75"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb2-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f76"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb2-000f71-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f77"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb2-000f81", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f77"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb3-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f78"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb3-000f71-000f80", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f79"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-000fb3-000f81", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-000f79"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001025-00102e", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001026"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-011131-011127", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-01112e"}
+{"cmp": 1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-011132-011127", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-01112f"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-0019b6-00199c", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-0019de"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b05-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b06"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b07-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b08"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b09-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b0a"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b0b-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b0c"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b0d-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b0e"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b11-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b12"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b3a-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b3b"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b3c-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b3d"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b3e-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b40"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b3f-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b41"}
+{"cmp": -1, "collation": "utf8mb4_unicode_ci", "eq": false, "left": "uca-seq-001b42-001b35", "mysql_version": "9.7", "note": "UCA contraction sequence vs matching singleton", "right": "uca-singleton-001b43"}

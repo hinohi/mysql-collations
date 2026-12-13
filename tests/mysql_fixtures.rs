@@ -6,7 +6,9 @@ use mysql_collations::{
 };
 use serde::Deserialize;
 
-const MYSQL_VERSION: &str = "8.4";
+/// MySQL versions with checked-in fixtures. MySQL 5.7 has no
+/// `utf8mb4_0900_ai_ci`.
+const MYSQL_VERSIONS: &[&str] = &["5.7", "8.0", "8.4", "9.7"];
 
 #[derive(Debug, Deserialize)]
 struct PairFixture {
@@ -49,20 +51,27 @@ fn utf8mb4_general_ci_matches_mysql() {
 }
 
 fn assert_fixtures<C: Collation>() {
-    assert_weight_string_fixtures::<C>();
-    assert_pair_fixtures::<C>();
+    let mut checked = 0;
+    for version in MYSQL_VERSIONS {
+        if std::path::Path::new(&fixture_path(version, C::NAME, "weights")).exists() {
+            assert_weight_string_fixtures::<C>(version);
+            assert_pair_fixtures::<C>(version);
+            checked += 1;
+        }
+    }
+    assert!(checked > 0, "no fixtures for {}", C::NAME);
 }
 
-fn assert_pair_fixtures<C: Collation>() {
-    let weights_path = fixture_path(C::NAME, "weights");
-    let pairs_path = fixture_path(C::NAME, "pairs");
+fn assert_pair_fixtures<C: Collation>(version: &str) {
+    let weights_path = fixture_path(version, C::NAME, "weights");
+    let pairs_path = fixture_path(version, C::NAME, "pairs");
     let cases = load_weight_fixtures(weights_path)
         .into_iter()
         .map(|fixture| (fixture.case, fixture.text))
         .collect::<HashMap<_, _>>();
 
     for fixture in load_pair_fixtures(pairs_path) {
-        assert_fixture_header::<C>(&fixture.mysql_version, &fixture.collation);
+        assert_fixture_header::<C>(version, &fixture.mysql_version, &fixture.collation);
 
         let left = &cases[&fixture.left];
         let right = &cases[&fixture.right];
@@ -71,7 +80,7 @@ fn assert_pair_fixtures<C: Collation>() {
         assert_eq!(
             C::eq(left, right),
             fixture.eq,
-            "{} equality for case {} ({left:?}) and {} ({right:?})",
+            "MySQL {version} {} equality for case {} ({left:?}) and {} ({right:?})",
             C::NAME,
             fixture.left,
             fixture.right
@@ -79,7 +88,7 @@ fn assert_pair_fixtures<C: Collation>() {
         assert_eq!(
             C::compare(left, right),
             expected_ordering,
-            "{} ordering for case {} ({left:?}) and {} ({right:?})",
+            "MySQL {version} {} ordering for case {} ({left:?}) and {} ({right:?})",
             C::NAME,
             fixture.left,
             fixture.right
@@ -87,10 +96,10 @@ fn assert_pair_fixtures<C: Collation>() {
     }
 }
 
-fn assert_weight_string_fixtures<C: Collation>() {
-    let path = fixture_path(C::NAME, "weights");
+fn assert_weight_string_fixtures<C: Collation>(version: &str) {
+    let path = fixture_path(version, C::NAME, "weights");
     for fixture in load_weight_fixtures(path) {
-        assert_fixture_header::<C>(&fixture.mysql_version, &fixture.collation);
+        assert_fixture_header::<C>(version, &fixture.mysql_version, &fixture.collation);
         assert_eq!(
             fixture.text.as_bytes(),
             decode_hex(&fixture.utf8_hex),
@@ -102,7 +111,7 @@ fn assert_weight_string_fixtures<C: Collation>() {
         assert_eq!(
             C::weight_string(&fixture.text),
             decode_hex(&fixture.weight_hex),
-            "{} weight fixture for case {} ({:?})",
+            "MySQL {version} {} weight fixture for case {} ({:?})",
             C::NAME,
             fixture.case,
             fixture.text
@@ -127,13 +136,13 @@ fn load_jsonl<T: for<'de> Deserialize<'de>>(path: String) -> Vec<T> {
         .collect()
 }
 
-fn assert_fixture_header<C: Collation>(mysql_version: &str, collation: &str) {
-    assert_eq!(mysql_version, MYSQL_VERSION);
+fn assert_fixture_header<C: Collation>(version: &str, mysql_version: &str, collation: &str) {
+    assert_eq!(mysql_version, version);
     assert_eq!(collation, C::NAME);
 }
 
-fn fixture_path(collation: &str, kind: &str) -> String {
-    format!("fixtures/mysql/{MYSQL_VERSION}/{collation}.{kind}.jsonl")
+fn fixture_path(version: &str, collation: &str, kind: &str) -> String {
+    format!("fixtures/mysql/{version}/{collation}.{kind}.jsonl")
 }
 
 fn mysql_cmp_to_ordering(value: i8) -> Ordering {
