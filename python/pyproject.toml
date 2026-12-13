@@ -4,11 +4,18 @@ build-backend = "maturin"
 
 [project]
 name = "mysql-collations"
-description = "MySQL 8.4 string collations implemented in Rust"
+description = "MySQL utf8mb4 collations implemented in Rust"
 readme = "README.md"
-requires-python = ">=3.15"
+requires-python = ">=3.10"
 dynamic = ["version"]
 classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Programming Language :: Python :: 3.15",
     "Programming Language :: Python :: Free Threading :: 3 - Stable",
     "Programming Language :: Rust",

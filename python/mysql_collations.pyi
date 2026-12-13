@@ -1,4 +1,4 @@
-"""MySQL 8.4 string collations implemented in Rust."""
+"""MySQL string collations implemented in Rust."""
 
 from typing import Final, Literal, Protocol, final
 
@@ -33,7 +33,7 @@ class Collation(Protocol):
 
 @final
 class Utf8mb4Bin:
-    """The MySQL 8.4 collation utf8mb4_bin."""
+    """The MySQL collation utf8mb4_bin."""
 
     NAME: Final = "utf8mb4_bin"
     @staticmethod
@@ -58,7 +58,7 @@ class Utf8mb4Bin:
 
 @final
 class Utf8mb4GeneralCi:
-    """The MySQL 8.4 collation utf8mb4_general_ci."""
+    """The MySQL collation utf8mb4_general_ci."""
 
     NAME: Final = "utf8mb4_general_ci"
     @staticmethod
@@ -83,7 +83,7 @@ class Utf8mb4GeneralCi:
 
 @final
 class Utf8mb4UnicodeCi:
-    """The MySQL 8.4 collation utf8mb4_unicode_ci."""
+    """The MySQL collation utf8mb4_unicode_ci."""
 
     NAME: Final = "utf8mb4_unicode_ci"
     @staticmethod
@@ -108,7 +108,7 @@ class Utf8mb4UnicodeCi:
 
 @final
 class Utf8mb4_0900AiCi:
-    """The MySQL 8.4 collation utf8mb4_0900_ai_ci."""
+    """The MySQL collation utf8mb4_0900_ai_ci."""
 
     NAME: Final = "utf8mb4_0900_ai_ci"
     @staticmethod

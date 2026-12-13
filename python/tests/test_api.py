@@ -41,11 +41,6 @@ def test_pickles_by_reference(cls: type, name: str) -> None:
     assert pickle.loads(pickle.dumps(cls)) is cls
 
 
-def test_name_is_immutable() -> None:
-    with pytest.raises(TypeError):
-        Utf8mb4Bin.NAME = "utf8mb4_general_ci"  # type: ignore[misc]
-
-
 def test_rejects_non_str() -> None:
     with pytest.raises(TypeError):
         Utf8mb4Bin.sort_key(b"a")  # type: ignore[arg-type]

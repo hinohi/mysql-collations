@@ -24,8 +24,8 @@ impl<'py> Utf8<'py> {
 
 macro_rules! collation_class {
     ($py_name:literal, $wrapper:ident, $inner:ty) => {
-        #[doc = concat!("The MySQL 8.4 collation ", stringify!($py_name), ".")]
-        #[pyclass(module = "mysql_collations", name = $py_name, frozen, immutable_type)]
+        #[doc = concat!("The MySQL collation ", stringify!($py_name), ".")]
+        #[pyclass(module = "mysql_collations", name = $py_name, frozen)]
         struct $wrapper;
 
         #[pymethods]
@@ -81,7 +81,7 @@ collation_class!("Utf8mb4GeneralCi", PyUtf8mb4GeneralCi, Utf8mb4GeneralCi);
 collation_class!("Utf8mb4UnicodeCi", PyUtf8mb4UnicodeCi, Utf8mb4UnicodeCi);
 collation_class!("Utf8mb4_0900AiCi", PyUtf8mb4_0900AiCi, Utf8mb4_0900AiCi);
 
-/// MySQL 8.4 string collations implemented in Rust.
+/// MySQL string collations implemented in Rust.
 #[pymodule(name = "mysql_collations")]
 fn python_module(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add_class::<PyUtf8mb4Bin>()?;

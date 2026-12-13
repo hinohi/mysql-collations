@@ -1,12 +1,19 @@
 # mysql-collations for Python
 
 Python bindings for the `mysql-collations` Rust crate, which implements MySQL
-8.4 `utf8mb4` collations.
+`utf8mb4` collations.
 
 ## Requirements
 
-CPython 3.15 or later, GIL-enabled or free-threaded. The extension is built
-for the `abi3t` stable ABI, so one wheel per platform serves all of them.
+CPython 3.10 or later. Free-threaded builds are supported from 3.15.
+
+Each platform has two wheels:
+
+- `cp310-abi3`: the `abi3` stable ABI, for GIL-enabled CPython 3.10 to 3.14.
+- `cp315-abi3.abi3t`: the `abi3t` stable ABI, for CPython 3.15 and later,
+  GIL-enabled or free-threaded.
+
+Free-threaded CPython 3.13t and 3.14t have no stable ABI and no wheel.
 
 ## Usage
 
@@ -54,11 +61,13 @@ buffer, so `str` objects do not keep a cached UTF-8 copy afterwards.
 
 ```sh
 cd python
-uv build --wheel
+uv build --wheel -p 3.10
+uv build --wheel -p 3.15
 ```
 
-This writes `dist/mysql_collations-<version>-cp315-abi3t-<platform>.whl`. The
-wheel is tagged for the build machine. Wheels for other Linux machines need a
+These write the two wheels into `dist/`. PyO3 picks the ABI from the
+interpreter: `abi3` below 3.15 and `abi3t` from 3.15. The wheels are tagged
+for the build machine. Wheels for other Linux machines need a
 manylinux build (see maturin's `--compatibility` option).
 
 ## Development
