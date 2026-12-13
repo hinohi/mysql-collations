@@ -22,6 +22,9 @@ classifiers = [
     "Typing :: Typed",
 ]
 
+[project.urls]
+Repository = "https://github.com/hinohi/mysql-collations"
+
 [dependency-groups]
 dev = ["pytest>=8"]
 

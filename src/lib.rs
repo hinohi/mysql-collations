@@ -78,6 +78,10 @@
 
 use core::cmp::Ordering;
 
+#[cfg(doctest)]
+#[doc = include_str!("../README.md")]
+struct ReadmeDoctests;
+
 mod generated;
 mod pad_space;
 mod trie;
